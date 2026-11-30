@@ -41,6 +41,7 @@ REPACKAGERS = [
     "american health packaging",
     "aphena pharma",
     "asclemed",
+    "atlantic biologicals",
     "bryant ranch",
     "cardinal health",
     "coupler",
@@ -99,7 +100,10 @@ def is_usable(label):
     single_drug = not any(
         " AND " in name.upper() for name in info.get("generic_name", [])
     )
-    return has_fields and single_drug
+    # Must have the main sections. Some labels in openFDA are just the
+    # packaging text (e.g. one riluzole label is only 638 characters).
+    has_text = "indications_and_usage" in label and "dosage_and_administration" in label
+    return has_fields and single_drug and has_text
 
 
 def is_repackager(label):
