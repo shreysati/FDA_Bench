@@ -1,0 +1,31 @@
+generic_name,tier,set_id,spl_id,version,effective_time,brand_name,manufacturer,application_number,has_boxed_warning,is_repackager,n_candidates,downloaded_at
+atorvastatin,common,a60cc18b-0631-4cf0-b021-9f52224ece65,dd011a82-7356-4b83-86c4-b21cd9138fc6,8,20240415,Lipitor,Viatris Specialty LLC,NDA020702,False,False,258,2026-11-30T01:28:55+00:00
+metformin,common,fb832474-88d9-4e29-95cd-fbc446944cc4,8aee004e-3e08-4791-a09a-cb17bb5230ca,32,20260902,Glumetza,"Santarus, Inc.",NDA021748,True,False,330,2026-11-30T01:29:08+00:00
+lisinopril,common,838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8,7875efff-59e3-4f68-84c5-e3c9c16d6a3c,2,20250102,Zestril,"Upsher-Smith Laboratories, LLC",NDA019777,True,False,155,2026-11-30T01:29:14+00:00
+levothyroxine,common,4ddcaec1-a58f-340b-9bc1-bbe048b8c885,3b8c38aa-ac99-1c0d-42f3-4fe8881125dc,10,20260915,levothyroxine sodium,"Alvogen, Inc.",NDA021116,True,False,320,2026-11-30T01:29:23+00:00
+amlodipine,common,180ee374-24f2-4b9c-9d54-8815f2b1dc9b,4826ff96-be7a-460d-8ec0-d6bd025d1162,32,20241128,amlodipine besylate,Mylan Pharmaceuticals Inc.,NDA019787,False,False,146,2026-11-30T01:29:30+00:00
+sertraline,common,fda754f6-d0f3-4dce-a17a-927d64f912f7,fd27d2f5-1ade-4dbf-b2d2-bb98daf7da3a,7,20230808,Zoloft,Viatris Specialty LLC,NDA019839; NDA020990,True,False,166,2026-11-30T01:29:38+00:00
+omeprazole,common,b6761f84-53ac-4745-a8c8-1e5427d7e179,296db0e8-af6e-4053-874d-2a7c8f7aba50,8,20240319,Prilosec,"Covis Pharma US, Inc",NDA022056,False,False,140,2026-11-30T01:29:46+00:00
+warfarin,common,19a69a72-ac5d-45d5-a94d-a5aaecbe4730,5eeb320c-69ef-1989-e063-6294a90a0bf6,14,20261028,Jantoven,"Upsher-Smith Laboratories, LLC",ANDA040416,True,False,78,2026-11-30T01:29:50+00:00
+gabapentin,common,ee9ad9ed-6d9f-4ee1-9d7f-cfad438df388,e730d5df-d47b-4d7f-ae3b-bd449f6b1213,47,20220712,Neurontin,Parke-Davis Div of Pfizer Inc,NDA020235; NDA021129,False,False,409,2026-11-30T01:30:05+00:00
+albuterol,common,f8a2c4b7-a162-48ab-90b0-350e4da25c66,44ec30c6-e178-d2ed-e063-6394a90a25a5,6,20251216,Albuterol Sulfate,Sandoz Inc,NDA020503,False,False,114,2026-11-30T01:30:10+00:00
+insulin glargine,common,d5e07a0c-7e14-4756-9152-9fea485d654a,8decff4b-6147-47cf-88e2-74392201da8e,36,20261123,Lantus Solostar; Lantus,sanofi-aventis U.S. LLC,BLA021081,False,False,17,2026-11-30T01:30:12+00:00
+ciprofloxacin,common,888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0,1b112839-6cf0-466a-9188-86fc5b1549f9,32,20260302,Cipro,Bayer HealthCare Pharmaceuticals Inc.,NDA019537; NDA020780,True,False,144,2026-11-30T01:30:20+00:00
+methotrexate,common,0e30eaef-5a09-4104-8a11-c32933eadeab,db79ea57-58c9-4bd4-86df-9a23f3294ac8,18,20261029,Methotrexate,"Hospira, Inc.",NDA011719,True,False,45,2026-11-30T01:30:22+00:00
+prednisone,common,07be390e-ef1e-4bf9-a9da-4338b5f6cfa5,5ca0f140-733f-3765-e063-6394a90a3df6,8,20260929,PredniSONE,Atlantic Biologicals Corps,ANDA088703,False,False,256,2026-11-30T01:30:25+00:00
+montelukast,common,482dcc92-b47f-4ea6-854a-f5ac2aea7842,6d2d638e-9167-4f3f-a4e2-2b680d8b728e,6,20261019,SINGULAIR,Organon LLC,NDA020830; NDA021409; NDA020829,True,False,68,2026-11-30T01:30:30+00:00
+ivabradine,uncommon,92018a65-38f6-45f7-91d4-a34921b81d0d,abf3f34c-b6e1-4594-a2a4-af4331c0d0aa,36,20261109,Corlanor,Amgen Inc,NDA206143; NDA209964,False,False,12,2026-11-30T01:30:31+00:00
+colesevelam,uncommon,dfce5bc5-58fc-4fe5-b5c0-7a8026ee2b96,dcd15bab-41ed-4744-8889-6001fc7c2833,15,20261026,Colesevelam hydrochloride,"Ascend Laboratories, LLC",ANDA210316,False,False,30,2026-11-30T01:30:33+00:00
+pimavanserin,uncommon,1e6bea44-57d6-4bac-9328-46e1ee59f83b,2199d74b-37ed-408c-97af-ef036899216b,23,20260618,NUPLAZID,Acadia Pharmaceuticals Inc.,NDA207318; NDA210793,True,False,2,2026-11-30T01:30:35+00:00
+tolvaptan,uncommon,5526617c-c7b9-4556-886d-729bbabbc566,96cac6b9-6a43-4a69-ae83-fa739f14237d,23,20260507,SAMSCA,"Otsuka America Pharmaceutical, Inc.",NDA022275,True,False,10,2026-11-30T01:30:36+00:00
+mexiletine,uncommon,58b7a7f5-5ae0-2f60-e063-6394a90a37dd,58b7a829-14a7-2e0a-e063-6394a90a23a6,1,20260810,MEXILETINE HYDROCHLORIDE,Amerisyn LLC,ANDA214089,True,False,28,2026-11-30T01:30:37+00:00
+dofetilide,uncommon,02438044-d6a3-49e9-a1ac-3aad21ef2c8c,0109bfef-980f-4bc8-a802-3d3c45587456,30,20260421,Tikosyn,Pfizer Laboratories Div Pfizer Inc,NDA020931,True,False,14,2026-11-30T01:30:39+00:00
+riluzole,uncommon,20b7165a-eb4d-42a0-b2d8-16eff90a214e,2ba33fab-05a6-42db-9b4a-277bb3a30f29,1,20260729,TIGLUTIK,Italfarmaco SPA,NDA209080,False,False,10,2026-11-30T01:30:40+00:00
+droxidopa,uncommon,2179f02c-48d7-48eb-8007-5ae43d8d16bc,5e69b39c-3254-43bc-ae4d-258222a964d5,26,20190701,Northera,Lundbeck Pharmaceuticals LLC,NDA203202,True,False,15,2026-11-30T01:30:41+00:00
+ranolazine,uncommon,dd9f81e4-50da-4551-aed5-559d304df42e,2cd273e4-313f-3562-e063-6394a90ac135,3,20250129,ASPRUZYO SPRINKLE,"SUN PHARMACEUTICAL INDUSTRIES, INC.",NDA216018,False,False,31,2026-11-30T01:30:43+00:00
+deutetrabenazine,uncommon,7ea3c60a-45c7-44cc-afc2-d87fa53993c0,56db9945-1fc1-421c-a311-32199bc98890,36,20250228,Austedo; AUSTEDO; AUSTEDO XR,"Teva Neuroscience, Inc.",NDA208082; NDA216354,True,False,1,2026-11-30T01:30:44+00:00
+avanafil,uncommon,1d04e17d-7399-430a-a8bb-fa1912b155e9,46258a47-8730-8397-e063-6394a90a6478,2,20251217,Avanafil,"Camber Pharmaceuticals, Inc.",ANDA209266,False,False,1,2026-11-30T01:30:45+00:00
+eplerenone,uncommon,1a52bedc-8e2c-4116-a296-a87770676b4a,77698b88-befe-44ae-b67d-03c56dcbbdf6,6,20250623,Inspra,Viatris Specialty LLC,NDA021437,False,False,12,2026-11-30T01:30:46+00:00
+cinacalcet,uncommon,45028573-13c4-4c8b-ae62-6c75bba97c81,42c2c9c2-6929-4952-b559-a57a1d75424e,136,20251207,Sensipar,Amgen Inc,NDA021688,False,False,28,2026-11-30T01:30:48+00:00
+tafamidis,uncommon,1b4121ee-a733-4456-a917-be2603477839,67f1031d-c298-4cf9-9051-bb8f99e56442,15,20260512,Vyndaqel; Vyndamax,Pfizer Laboratories Div Pfizer Inc,NDA211996; NDA212161,False,False,1,2026-11-30T01:30:49+00:00
+lomitapide,uncommon,61a0be9d-ee58-43e0-b5cb-141011835081,b2c29de4-7331-4670-998a-69c91ad2fa7f,25,20260330,Juxtapid,"Chiesi USA, Inc.",NDA203858,True,False,2,2026-11-30T01:30:50+00:00
