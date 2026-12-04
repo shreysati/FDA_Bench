@@ -1,0 +1,33 @@
+# Settings for the full run: every Level 1-3 question, 3 times, on every
+# model. Expected cost is about $22 (from the cache test). Level 4 will get
+# its own run once it's built.
+
+run_name: full
+
+item_files:
+  - data/02-analysis_data/level1_items.parquet
+  - data/02-analysis_data/level2_3_items.parquet
+
+sample_per_group: null   # use every question
+
+n_runs: 3           # times each model answers each question
+timeout_s: 300      # give up on a request after 5 minutes (scored as wrong)
+
+# Exact model ids from openrouter.ai.
+# provider: the one host to use, so every answer comes from the same setup.
+# cache: true marks the label part of the prompt for caching (OpenAI and
+#   Anthropic need this; Mistral and DeepSeek cache on their own, Cohere
+#   doesn't cache).
+models:
+  - id: openai/gpt-6.2-sol
+    provider: openai
+    cache: true
+  - id: deepseek/deepseek-v4-pro-0813
+    provider: together
+  - id: cohere/command-a-plus
+    provider: cohere
+  - id: mistralai/mistral-small-2603
+    provider: mistral
+  - id: anthropic/claude-haiku-5.5
+    provider: anthropic
+    cache: true

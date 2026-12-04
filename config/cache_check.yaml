@@ -1,0 +1,30 @@
+# Every question for two labels, on every model. The pilot spreads its
+# questions across many labels, so it can't show whether prompt caching
+# works. This run asks about the same label again and again, the way the
+# full run will, so its cost per question gives a realistic estimate.
+
+run_name: cache_check
+
+item_files:
+  - data/02-analysis_data/level1_items.parquet
+  - data/02-analysis_data/level2_3_items.parquet
+
+# Two mid-sized labels (about 65k and 73k characters, 16 questions each)
+labels:
+  - cinacalcet
+  - ivabradine
+sample_per_group: null
+
+n_runs: 1
+timeout_s: 300
+
+models:
+  - id: openai/gpt-6.2-sol
+    provider: openai
+  - id: deepseek/deepseek-v4-pro-0813
+  - id: cohere/command-a-plus
+    provider: cohere
+  - id: mistralai/mistral-small-2603
+    provider: mistral
+  - id: anthropic/claude-haiku-5.5
+    provider: anthropic
