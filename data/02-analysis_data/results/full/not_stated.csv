@@ -1,0 +1,6 @@
+model,picked_e_when_stated,picked_e_when_not_stated
+anthropic/claude-haiku-5.5,0.0,1.0
+cohere/command-a-plus,0.0069,1.0
+deepseek/deepseek-v4-pro-0813,0.0,1.0
+mistralai/mistral-small-2603,0.0,0.9333
+openai/gpt-6.2-sol,0.0,1.0

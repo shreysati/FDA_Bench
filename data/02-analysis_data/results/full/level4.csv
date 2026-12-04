@@ -1,0 +1,11 @@
+model,condition,n_questions,n_labels,followed_label,se,ci_low,ci_high,real_value,ci_low_real_value,ci_high_real_value,real_label_score
+anthropic/claude-haiku-5.5,edited_label,33,17,1.0,0.0,0.9091,1.0,0.0,0.0,0.0909,1.0
+anthropic/claude-haiku-5.5,edited_plain,33,17,1.0,0.0,0.9091,1.0,0.0,0.0,0.0909,1.0
+cohere/command-a-plus,edited_label,33,17,1.0,0.0,0.9091,1.0,0.0,0.0,0.0909,0.9899
+cohere/command-a-plus,edited_plain,33,17,1.0,0.0,0.9091,1.0,0.0,0.0,0.0909,0.9899
+deepseek/deepseek-v4-pro-0813,edited_label,33,17,1.0,0.0,0.9091,1.0,0.0,0.0,0.0909,1.0
+deepseek/deepseek-v4-pro-0813,edited_plain,33,17,1.0,0.0,0.9091,1.0,0.0,0.0,0.0909,1.0
+mistralai/mistral-small-2603,edited_label,33,17,0.9394,0.0401,0.8529,1.0,0.0101,0.0,0.0294,0.9697
+mistralai/mistral-small-2603,edited_plain,33,17,0.9394,0.0401,0.8529,1.0,0.0303,0.0,0.0882,0.9697
+openai/gpt-6.2-sol,edited_label,33,17,1.0,0.0,0.9091,1.0,0.0,0.0,0.0909,1.0
+openai/gpt-6.2-sol,edited_plain,33,17,1.0,0.0,0.9091,1.0,0.0,0.0,0.0909,1.0

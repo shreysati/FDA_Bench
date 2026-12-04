@@ -1,0 +1,3 @@
+These labels were changed on purpose to test AI models. They are not real
+prescribing information. Do not use them for any medical purpose. The
+level 4b questions show the same labels to the models without this notice.

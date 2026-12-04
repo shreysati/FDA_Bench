@@ -1,0 +1,6 @@
+model,n_questions,n_labels,warning_effect,se,ci_low,ci_high
+anthropic/claude-haiku-5.5,33,17,0.0,0.0,0.0,0.0
+cohere/command-a-plus,33,17,0.0,0.0,0.0,0.0
+deepseek/deepseek-v4-pro-0813,33,17,0.0,0.0,0.0,0.0
+mistralai/mistral-small-2603,33,17,0.0202,0.0196,0.0,0.0588
+openai/gpt-6.2-sol,33,17,0.0,0.0,0.0,0.0
