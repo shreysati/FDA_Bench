@@ -1,0 +1,6 @@
+model,requests,failed,format_ok,correct,cost_usd,mean_latency_s,mean_output_tokens,mean_reasoning_tokens,served_by,cost_per_100_correct
+anthropic/claude-haiku-5.5,1548,0,1.0,1332,1.029,1.3258,153.9031,150.7868,Anthropic,0.0773
+cohere/command-a-plus,1548,0,0.9903,1131,9.7328,7.1102,1933.4483,2014.7997,Cohere,0.8605
+deepseek/deepseek-v4-pro-0813,1548,0,0.9961,1416,15.7468,28.2917,937.6525,934.75,Together,1.1121
+mistralai/mistral-small-2603,1548,0,0.9987,1120,0.8703,0.7979,2.0052,0.0,Mistral,0.0777
+openai/gpt-6.2-sol,1548,0,1.0,1482,7.0119,1.5374,29.6563,24.3191,OpenAI,0.4731

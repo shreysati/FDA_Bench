@@ -1,0 +1,11 @@
+model,level,n_questions,n_labels,memory,se,ci_low,ci_high,score_closed,score_hidden,answered_share,score_hidden_answered,memory_answered
+anthropic/claude-haiku-5.5,2_read,57,20,0.3158,0.0737,0.1695,0.4556,0.848,0.5322,0.6667,0.7982,0.0497
+anthropic/claude-haiku-5.5,3_reason,40,20,0.3,0.0816,0.15,0.45,0.7083,0.4083,0.6333,0.6447,0.0636
+cohere/command-a-plus,2_read,57,20,0.6842,0.0474,0.592,0.7701,0.7368,0.0526,0.0585,0.9,-0.1632
+cohere/command-a-plus,3_reason,40,20,0.2167,0.0641,0.0917,0.3417,0.325,0.1083,0.2,0.5417,-0.2167
+deepseek/deepseek-v4-pro-0813,2_read,57,20,0.2456,0.0538,0.1437,0.3506,0.9123,0.6667,0.9532,0.6994,0.2129
+deepseek/deepseek-v4-pro-0813,3_reason,40,20,0.2833,0.0726,0.1498,0.4333,0.8917,0.6083,0.9667,0.6293,0.2624
+mistralai/mistral-small-2603,2_read,57,20,0.2982,0.0527,0.2,0.3977,0.614,0.3158,0.538,0.587,0.0271
+mistralai/mistral-small-2603,3_reason,40,20,0.2083,0.0627,0.0917,0.3333,0.4333,0.225,0.4833,0.4655,-0.0322
+openai/gpt-6.2-sol,2_read,57,20,0.1813,0.0459,0.0977,0.2712,0.9532,0.7719,0.9649,0.8,0.1532
+openai/gpt-6.2-sol,3_reason,40,20,0.125,0.0552,0.0333,0.2333,0.9833,0.8583,0.9417,0.9115,0.0718

@@ -44,9 +44,15 @@ def now():
     return datetime.now(UTC).isoformat(timespec="milliseconds")
 
 
-def load_items(config):
+def load_items(config, quiet=False):
+    # Skip item files that haven't been built yet (e.g. level 4 before it's
+    # been checked), so the other levels can still run
+    files = [REPO / f for f in config["item_files"]]
+    for f in files:
+        if not f.exists() and not quiet:
+            print(f"Skipping {f.name}: not built yet")
     items = pd.concat(
-        [pd.read_parquet(REPO / f) for f in config["item_files"]], ignore_index=True
+        [pd.read_parquet(f) for f in files if f.exists()], ignore_index=True
     )
     labels = config.get("labels")
     if labels:
@@ -246,7 +252,7 @@ print("\n" + summary.round(4).to_string())
 
 # Estimate the cost of answering every question 3 times, from the average
 # cost of a question with and without the label
-all_items = load_items(config | {"sample_per_group": None, "labels": None})
+all_items = load_items(config | {"sample_per_group": None, "labels": None}, quiet=True)
 n_full = all_items.condition.value_counts()
 per_question = ok.groupby(["model", "condition"]).cost_usd.mean().unstack()
 estimate = (per_question * n_full).sum(axis=1) * 3
