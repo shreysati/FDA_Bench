@@ -1,0 +1,28 @@
+# Small test of explicit caching on the models that didn't cache in the
+# cache check (GPT-6.2 Sol and Haiku), and of pinning DeepSeek to one host.
+# Every question for one label, so after the first question the label
+# should come from the cache.
+
+run_name: cache_test
+
+item_files:
+  - data/02-analysis_data/level1_items.parquet
+  - data/02-analysis_data/level2_3_items.parquet
+
+labels:
+  - cinacalcet
+sample_per_group: null
+
+n_runs: 1
+timeout_s: 300
+
+# cache: true marks the label part of the prompt for caching
+models:
+  - id: openai/gpt-6.2-sol
+    provider: openai
+    cache: true
+  - id: anthropic/claude-haiku-5.5
+    provider: anthropic
+    cache: true
+  - id: deepseek/deepseek-v4-pro-0813
+    provider: together

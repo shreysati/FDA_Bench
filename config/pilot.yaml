@@ -1,0 +1,30 @@
+# Settings for the pilot run: a small sample of questions on every model,
+# to check the pipeline works and estimate the cost of the full run.
+
+run_name: pilot
+
+item_files:
+  - data/02-analysis_data/level1_items.parquet
+  - data/02-analysis_data/level2_3_items.parquet
+
+# Take this many questions from each level/condition group (5 groups, so 20
+# questions). Set to null to use every question.
+sample_per_group: 4
+
+n_runs: 1           # times each model answers each question (3 for the full run)
+timeout_s: 300      # give up on a request after 5 minutes (scored as wrong)
+
+# Exact model ids from openrouter.ai. Each model gets its own queue and sends
+# one question at a time. "provider" (optional) pins a model to the company
+# that makes it, so OpenRouter doesn't send it to another host. DeepSeek has
+# no pin because pinning it left OpenRouter with no server to use.
+models:
+  - id: openai/gpt-6.2-sol
+    provider: openai
+  - id: deepseek/deepseek-v4-pro-0813
+  - id: cohere/command-a-plus
+    provider: cohere
+  - id: mistralai/mistral-small-2603
+    provider: mistral
+  - id: anthropic/claude-haiku-5.5
+    provider: anthropic
