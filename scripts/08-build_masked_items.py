@@ -61,7 +61,7 @@ def names_for(generic_name, brand_name):
 
 def mask(text, names):
     for name in names:
-        text = re.sub(rf"\b{re.escape(name)}{SALTS}\b", MASK, text, flags=re.I)
+        text = re.sub(rf"\b{re.escape(name)}{SALTS}\b", MASK, text, flags=re.IGNORECASE)
     return text
 
 
@@ -83,7 +83,7 @@ for item in closed.itertuples():
 
     # Nothing that names the drug may be left
     for name in names:
-        if re.search(rf"\b{re.escape(name)}\b", prompt, flags=re.I):
+        if re.search(rf"\b{re.escape(name)}\b", prompt, flags=re.IGNORECASE):
             problems.append(f"{item.item_id}: {name!r} is still in the prompt")
 
     rows.append(
