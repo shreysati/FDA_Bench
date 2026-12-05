@@ -1,0 +1,356 @@
+/*-- scss:defaults --*/
+
+// The page is set like the "Drug Facts" panel on an over-the-counter
+// medicine: black condensed type on white, a heavy black frame, bold italic
+// headings with thick rules above them, square bullets, dot leaders, and one
+// yellow band for the part that matters most. The only other colours are
+// the three condition colours in the charts.
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap");
+
+$ink: #000000;
+$ink-soft: #4a4a4a;
+// The panel is an off-white label stuck on a light grey-beige box, so the
+// page isn't a sheet of pure white
+$paper: #fdfcf9;
+$box: #e7e4dc;
+$condensed: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+$band: #fff1a1;
+$link: #1b64be;
+
+$body-bg: $box;
+$body-color: #161616;
+$link-color: $link;
+$font-family-sans-serif: "Roboto", Arial, sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: $condensed;
+$font-size-base: 1.04rem;
+$line-height-base: 1.6;
+$toc-color: $ink-soft;
+$border-color: $ink;
+$table-border-color: $ink;
+
+/*-- scss:rules --*/
+
+body {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+// ---- Title ----
+#title-block-header {
+  margin-bottom: 0.6rem;
+}
+h1.title {
+  font-family: $condensed;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 2.6rem;
+  letter-spacing: -0.01em;
+}
+.subtitle {
+  font-size: 1.25rem;
+  color: $ink;
+}
+.quarto-title-meta-heading {
+  font-family: $condensed;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+// ---- The panel ----
+// Each section is a slice of one framed panel: black sides on every slice,
+// a black top on the first and a black bottom on the last.
+section.df-sec {
+  border-left: 5px solid $ink;
+  border-right: 5px solid $ink;
+  padding: 0.3rem 1.8rem 0.8rem;
+  margin: 0 !important;
+  background: $paper;
+}
+section.df-top {
+  border-top: 5px solid $ink;
+  margin-top: 1.4rem !important;
+}
+section.df-bottom {
+  border-bottom: 5px solid $ink;
+  margin-bottom: 2.2rem !important;
+  padding-bottom: 0.9rem;
+}
+
+// Section headings ("Findings", "Uncertainty") with a thick rule above
+section.df-sec > h2 {
+  font-family: $condensed;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.75rem;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  border-top: 4px solid $ink;
+  border-bottom: none;
+  padding-top: 0.3rem;
+  margin: 1.6rem 0 0.6rem;
+}
+section.df-sec h3 {
+  font-family: $condensed;
+  font-weight: 800;
+  font-size: 1.2rem;
+  border-top: 1px solid $ink;
+  padding-top: 0.3rem;
+  margin-top: 1.2rem;
+}
+
+// Panel title: "Benchmark Facts"
+section.df-facts > h2 {
+  font-size: 2.3rem;
+  border-top: none;
+  border-bottom: 2px solid $ink;
+  padding: 0.15rem 0 0.1rem;
+  margin: 0 0 0.1rem;
+}
+
+// The second panel starts with "Benchmark Facts (continued)"
+section.df-cont::before {
+  content: "Benchmark Facts (continued)";
+  display: block;
+  font-family: $condensed;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.6rem;
+  border-bottom: 2px solid $ink;
+  padding: 0.2rem 0 0.1rem;
+}
+section.df-cont > h2 {
+  border-top: none;
+  margin-top: 0.5rem;
+}
+.header-section-number {
+  display: none;
+}
+
+// Smaller headings for the blocks in the facts panel
+.df-h {
+  font-family: $condensed;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.45rem;
+  margin-right: 0.35rem;
+}
+.df-h-plain {
+  font-family: $condensed;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+// Two columns with a heavy rule between them, like the printed panel
+.df-columns {
+  column-count: 2;
+  column-gap: 2.8rem;
+  column-rule: 4px solid $ink;
+}
+@media (max-width: 900px) {
+  .df-columns {
+    column-count: 1;
+  }
+}
+
+// One block of the facts panel; blocks are split by thick rules
+.df-block {
+  border-top: 3px solid $ink;
+  padding: 0.45rem 0 0.8rem;
+  break-inside: avoid;
+  p {
+    margin-bottom: 0.45rem;
+  }
+}
+.df-columns > .df-block:first-child {
+  border-top: none;
+}
+// A thin rule inside a block, as between parts of "Warnings"
+.df-sub {
+  border-top: 1px solid $ink;
+  padding-top: 0.25rem;
+  margin-top: 0.35rem;
+}
+
+// "Active ingredient ...... Purpose" rows with a dot leader. Quarto puts
+// the text in a <p>, so the flex layout goes on that.
+.df-head-row > p,
+.df-row > p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin: 0;
+}
+.df-head-row .df-right {
+  margin-left: auto;
+}
+.df-row .dots {
+  flex: 1 1 1rem;
+  border-bottom: 2px dotted $ink;
+  transform: translateY(-0.3em);
+  min-width: 1rem;
+}
+.df-row .df-right {
+  text-align: right;
+}
+
+// The yellow band
+.df-band {
+  background: $band;
+  margin: 0.2rem -0.4rem;
+  padding: 0.25rem 0.4rem;
+}
+
+// Square bullets
+.df-sec ul {
+  list-style: none;
+  padding-left: 1.05em;
+  margin-bottom: 0.3rem;
+}
+.df-sec ul > li {
+  position: relative;
+  margin-bottom: 0.1rem;
+}
+.df-sec ul > li::before {
+  content: "\25A0";
+  position: absolute;
+  left: -1.05em;
+  top: 0.05em;
+  font-size: 0.85em;
+}
+// Bullets that run on in one line, as in "Uses"
+.df-inline ul {
+  padding-left: 0;
+}
+.df-inline ul > li {
+  display: inline;
+  margin-right: 0.9rem;
+  padding-left: 1em;
+}
+.df-inline ul > li::before {
+  left: 0;
+}
+
+// "Directions": two columns split by a vertical rule
+.df-directions table {
+  border-top: 1px solid $ink;
+  border-bottom: none;
+  margin: 0.3rem 0 0;
+  font-size: 0.95rem;
+}
+.df-directions thead {
+  display: none;
+}
+.df-directions td {
+  border-bottom: 1px solid $ink !important;
+  vertical-align: top;
+}
+.df-directions td:first-child {
+  border-right: 1px solid $ink;
+  width: 34%;
+}
+.df-directions code {
+  font-size: 0.85em;
+  color: $ink;
+  background: #efede6;
+  word-break: break-word;
+}
+
+// Notes to self while writing; delete them before submitting
+.todo {
+  border: 1px dashed #9a9a9a;
+  background: #f3f1ea;
+  color: $ink-soft;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.92rem;
+  margin: 0.6rem 0 1rem;
+}
+
+// ---- Figures and tables ----
+figcaption,
+.figure-caption,
+.quarto-float-caption,
+.quarto-float-caption-top,
+caption,
+.table-caption {
+  font-size: 0.95rem;
+  color: $ink;
+  text-align: left !important;
+  caption-side: top;
+  line-height: 1.35;
+}
+.quarto-float-number,
+figcaption .quarto-float-number {
+  font-family: $condensed;
+  font-weight: 800;
+  font-style: italic;
+}
+table {
+  font-size: 0.97rem;
+  background: transparent;
+  border-top: 2px solid $ink;
+  border-bottom: 2px solid $ink;
+}
+thead th {
+  border-bottom: 1px solid $ink !important;
+  font-weight: 800;
+}
+td,
+th {
+  padding: 0.25rem 0.55rem !important;
+}
+tbody td:first-child {
+  white-space: nowrap;
+}
+
+// Example questions
+blockquote {
+  border-left: 4px solid $ink;
+  font-size: 1rem;
+  color: $ink;
+  padding: 0.3rem 0 0.3rem 0.9rem;
+  margin: 0.6rem 0;
+}
+
+// ---- Contents and footer ----
+#TOC,
+nav#TOC {
+  font-size: 0.95rem;
+}
+// Quarto opens the contents list with JavaScript; keep it open even if that
+// doesn't run (for example when the page is opened as a local file)
+#TOC ul.collapse {
+  display: block !important;
+}
+#TOC .nav-link {
+  color: $ink;
+  padding: 0.15rem 0 0.15rem 0.6rem;
+}
+#TOC .nav-link.active {
+  font-weight: 700;
+  border-left: 3px solid $ink;
+}
+#toc-title {
+  font-family: $condensed;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.2rem;
+  border-bottom: 3px solid $ink;
+}
+.nav-footer {
+  border-top: 5px solid $ink;
+  font-size: 0.95rem;
+  background: $box;
+  .nav-footer-left strong {
+    font-family: $condensed;
+    font-weight: 900;
+    font-style: italic;
+  }
+}
+
+#refs {
+  font-size: 0.95rem;
+}

@@ -1,0 +1,37 @@
+project:
+  type: website
+  output-dir: ../docs
+  render:
+    - index.qmd
+  resources:
+    - figures/
+    - .nojekyll
+
+website:
+  title: "FDA_Bench"
+  site-url: https://shreysati.github.io/FDA_Bench/
+  repo-url: https://github.com/shreysati/FDA_Bench
+  page-footer:
+    left: "**Questions or comments?** Shrey Sati, [shrey.sati@mail.utoronto.ca](mailto:shrey.sati@mail.utoronto.ca)"
+    right: "[Code, data and prompts on GitHub](https://github.com/shreysati/FDA_Bench)"
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    grid:
+      sidebar-width: 230px
+      body-width: 1180px
+      margin-width: 30px
+      gutter-width: 2rem
+    toc: true
+    toc-title: "Contents"
+    toc-location: left
+    toc-depth: 2
+    number-sections: false
+    fig-cap-location: top
+    tbl-cap-location: top
+    bibliography: references.bib
+    link-citations: true
+    smooth-scroll: true
+    anchor-sections: false
+    lang: en-CA
