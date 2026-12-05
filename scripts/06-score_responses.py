@@ -42,7 +42,8 @@ RESPONSES_DIR = REPO / "data" / "01-raw_data" / "responses"
 parser = argparse.ArgumentParser()
 parser.add_argument("config", type=Path)
 args = parser.parse_args()
-config = yaml.safe_load(open(args.config, encoding="utf-8"))
+with open(args.config, encoding="utf-8") as f:
+    config = yaml.safe_load(f)
 run_name = config["run_name"]
 out_dir = ANALYSIS_DIR / "results" / run_name
 out_dir.mkdir(parents=True, exist_ok=True)

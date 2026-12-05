@@ -207,6 +207,9 @@ items = pd.DataFrame(rows)
 OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 items.to_parquet(OUT_FILE, index=False)
 EDITED_DIR.mkdir(parents=True, exist_ok=True)
+# Remove files from earlier builds, so a dropped edit doesn't leave a stale label behind
+for old in EDITED_DIR.glob("*.txt"):
+    old.unlink()
 for item_id, text in edited.items():
     (EDITED_DIR / f"{item_id}.txt").write_text(text, encoding="utf-8")
 (EDITED_DIR / "NOTICE.txt").write_text(

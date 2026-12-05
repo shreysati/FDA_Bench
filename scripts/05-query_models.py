@@ -135,7 +135,7 @@ def ask(client, model, item, run_idx, dry_run):
                 "response_id": response.id,
             }
         record["error"] = None
-    except Exception as e:  # saved and retried next time the script runs
+    except Exception as e:  # noqa: BLE001  any failure is saved and retried next time
         record |= {"response_text": None, "error": f"{type(e).__name__}: {e}"}
     record["latency_s"] = round(time.perf_counter() - start, 3)
     record["finished_at"] = now()
@@ -148,7 +148,8 @@ parser.add_argument("config", type=Path)
 parser.add_argument("--dry-run", action="store_true")
 args = parser.parse_args()
 
-config = yaml.safe_load(open(args.config, encoding="utf-8"))
+with open(args.config, encoding="utf-8") as f:
+    config = yaml.safe_load(f)
 items = load_items(config)
 items["options_letters"] = items.answer_format.map(
     {"yes_no": ("YES", "NO"), "mc4": tuple("ABCD"), "mc5": tuple("ABCDE")}
@@ -161,11 +162,11 @@ out_file = OUT_DIR / f"{run_name}.jsonl"
 # Skip anything already answered successfully in an earlier attempt
 done = set()
 if out_file.exists():
-    for line in open(out_file, encoding="utf-8"):
-        r = json.loads(line)
-        if r["error"] is None:
-            done.add((r["model"], r["item_id"], r["run_idx"]))
-
+    with open(out_file, encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if r["error"] is None:
+                done.add((r["model"], r["item_id"], r["run_idx"]))
 # A model can have its own n_runs in the config (to save money on an
 # expensive model). Each model finishes run 0 before starting run 1, so a
 # stopped run still leaves complete runs to score.
