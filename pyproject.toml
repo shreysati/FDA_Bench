@@ -1,7 +1,7 @@
 [project]
 name = "fda-bench"
 version = "0.1.0"
-description = "Add your description here"
+description = "A benchmark of whether language models answer from the FDA drug label in their prompt or from what they remember"
 readme = "README.md"
 authors = [
     { name = "Shrey Sati", email = "sati.shrey7@gmail.com" }

@@ -18,6 +18,7 @@ FDA_Bench is a benchmark of 516 multiple-choice questions about 30 US prescripti
 config/                 Run settings: which questions, which models, how many runs
   pilot.yaml            Test run (100 requests)
   full.yaml             Full run (7,740 requests)
+  cache_*.yaml          Two small runs that checked prompt caching works and doesn't change answers
 data/
   00-simulated_data/    Simulated labels, questions and responses, used to build the pipeline
   01-raw_data/          Downloaded labels, the hand-labelling sheet, the level 4 edits,
@@ -43,8 +44,8 @@ You need [uv](https://docs.astral.sh/uv/), [Quarto](https://quarto.org/) and an 
    uv run python scripts/01-download_data.py
    uv run python scripts/02-build_level1_items.py
    uv run python scripts/03-make_labelling_sheet.py
-   uv run python scripts/04-build_level2_3_items.py
-   uv run python scripts/07-build_level4_items.py
+   uv run python scripts/04-build_level_2_3_items.py
+   uv run python scripts/07-build_level_4_items.py
    uv run python scripts/08-build_masked_items.py
    ```
 

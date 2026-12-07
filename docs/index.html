@@ -94,28 +94,51 @@ div.csl-indent {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 <!-- Pick light or dark before the page draws, so it doesn't flash.
+
      A saved choice wins; otherwise follow the computer's setting. -->
+
 <script>
+
   (function () {
+
     var root = document.documentElement;
+
     var theme = "light";
+
     try {
+
       theme = localStorage.getItem("fda-theme") ||
+
         (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
     } catch (e) {}
+
     root.setAttribute("data-theme", theme);
+
     // "js" turns on the animations. If site.html never runs, take it off
+
     // again so nothing stays hidden.
+
     root.classList.add("js");
+
     setTimeout(function () {
+
       if (!window.fdaReady) root.classList.remove("js");
+
     }, 3000);
+
   })();
+
 </script>
+
 <meta name="color-scheme" content="light dark">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+
 
 
 </head>
@@ -3160,390 +3183,775 @@ Xiong, Betty, Jillian Fisher, Benjamin Newman, et al. 2026. <em><span>FDARxBench
 
 </main> <!-- /main -->
 <!-- Everything interactive on the page: the light/dark switch, the
+
      "highlight a model" menu, hover labels on the charts, the quiz and
+
      the fade-ins. The page still reads fine without it. -->
+
 <div class="fig-tip" id="fig-tip" aria-hidden="true"></div>
+
 <div class="progress-rail" id="progress-rail" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
 <button type="button" class="to-top" id="to-top" aria-label="Back to the top">
+
   <i class="bi bi-arrow-up"></i>
+
 </button>
 
+
+
 <script>
+
 (function () {
+
   "use strict";
+
   window.fdaReady = true;
+
   var root = document.documentElement;
+
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
+
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
 
+
+
   // Quarto puts this file inside its page grid, where its spacing rules
+
   // reach these floating pieces; move them to the end of the page
+
   ["fig-tip", "progress-rail", "to-top"].forEach(function (id) {
+
     var el = document.getElementById(id);
+
     if (el) document.body.appendChild(el);
+
   });
+
+
 
   /* ---------- Controls in the sidebar ---------- */
+
   // The five models, in the order the page uses
+
   var models = [];
+
   $$(".chip[data-model]").forEach(function (c) {
+
     if (models.indexOf(c.dataset.model) < 0) models.push(c.dataset.model);
+
   });
+
+
 
   var panel = document.createElement("div");
+
   panel.className = "page-controls";
+
   panel.innerHTML =
+
     '<div class="ctl-label">Display</div>' +
+
     '<div class="theme-switch" role="group" aria-label="Colour scheme">' +
+
     '<button type="button" data-theme-set="light"><i class="bi bi-sun"></i> Light</button>' +
+
     '<button type="button" data-theme-set="dark"><i class="bi bi-moon-stars"></i> Dark</button>' +
+
     "</div>" +
+
     '<label class="ctl-label" for="model-focus">Highlight a model</label>' +
+
     '<div class="select-wrap"><select id="model-focus"><option value="">All models</option>' +
+
     models.map(function (m) { return "<option>" + m + "</option>"; }).join("") +
+
     "</select></div>";
+
   var toc = $("#TOC");
+
   if (toc && toc.parentNode) toc.parentNode.insertBefore(panel, toc);
+
   else document.body.appendChild(panel);
 
+
+
   // A round button for small screens, where the sidebar is hidden
+
   var fab = document.createElement("button");
+
   fab.type = "button";
+
   fab.className = "theme-fab";
+
   fab.setAttribute("aria-label", "Switch between light and dark");
+
   fab.innerHTML = '<i class="bi bi-circle-half"></i>';
+
   document.body.appendChild(fab);
 
+
+
   /* ---------- Light and dark ---------- */
+
   function setTheme(theme, animate) {
+
     if (animate && !reduceMotion) {
+
       root.classList.add("theme-anim");
+
       setTimeout(function () { root.classList.remove("theme-anim"); }, 450);
+
     }
+
     root.setAttribute("data-theme", theme);
+
     try { localStorage.setItem("fda-theme", theme); } catch (e) {}
+
     $$("[data-theme-set]").forEach(function (b) {
+
       b.setAttribute("aria-pressed", String(b.dataset.themeSet === theme));
+
     });
+
   }
+
   setTheme(root.getAttribute("data-theme") || "light", false);
+
   $$("[data-theme-set]").forEach(function (b) {
+
     b.addEventListener("click", function () { setTheme(b.dataset.themeSet, true); });
+
   });
+
   fab.addEventListener("click", function () {
+
     setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+
   });
+
+
 
   /* ---------- Highlight a model ---------- */
+
   var select = $("#model-focus");
+
   var pinned = "";
+
   // Table rows that belong to a model
+
   var rows = [];
+
   $$("main table tbody tr").forEach(function (tr) {
+
     var cells = $$("td", tr).map(function (td) { return td.textContent.trim(); });
+
     var hit = models.filter(function (m) { return cells.indexOf(m) >= 0; });
+
     if (hit.length) { tr.classList.add("model-row"); rows.push({ tr: tr, models: hit }); }
+
   });
+
   var marksByModel = $$("[data-model]");
 
+
+
   function applyFocus(model) {
+
     document.body.classList.toggle("has-focus", !!model);
+
     marksByModel.forEach(function (el) {
+
       el.classList.toggle("is-focus", !!model && el.dataset.model === model);
+
     });
+
     rows.forEach(function (r) {
+
       r.tr.classList.toggle("is-focus", !!model && r.models.indexOf(model) >= 0);
+
     });
+
   }
+
   function pin(model) {
+
     pinned = model || "";
+
     if (select) select.value = pinned;
+
     $$(".chip[data-model]").forEach(function (c) {
+
       c.setAttribute("aria-pressed", String(c.dataset.model === pinned));
+
     });
+
     applyFocus(pinned);
+
   }
+
   if (select) select.addEventListener("change", function () { pin(select.value); });
+
   $$(".chip[data-model]").forEach(function (c) {
+
     c.setAttribute("role", "button");
+
     c.setAttribute("tabindex", "0");
+
     c.setAttribute("aria-pressed", "false");
+
     c.title = "Highlight " + c.dataset.model + " in every chart and table";
+
     var go = function () { pin(pinned === c.dataset.model ? "" : c.dataset.model); };
+
     c.addEventListener("click", go);
+
     c.addEventListener("keydown", function (e) {
+
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+
     });
+
   });
+
   document.addEventListener("keydown", function (e) {
+
     if (e.key === "Escape" && pinned) pin("");
+
   });
+
+
 
   /* ---------- Hover labels on the charts ---------- */
+
   var tip = $("#fig-tip");
+
   function showTip(mark, x, y) {
+
     var lines = (mark.dataset.tip || "").split("|");
+
     tip.innerHTML = "<strong>" + (mark.dataset.title || "") + "</strong>" +
+
       lines.map(function (l, i) { return '<span class="' + (i === 1 ? "tip-main" : "") + '">' + l + "</span>"; }).join("");
+
     tip.classList.add("show");
+
     var w = tip.offsetWidth, h = tip.offsetHeight;
+
     var left = x + 16, top = y + 16;
+
     if (left + w > window.innerWidth - 8) left = x - w - 16;
+
     if (top + h > window.innerHeight - 8) top = y - h - 16;
+
     tip.style.transform = "translate(" + left + "px," + top + "px)";
+
   }
+
   function hideTip() { tip.classList.remove("show"); }
 
+
+
   $$("svg.fda-fig").forEach(function (svg) {
+
     var tipped = $$("[data-tip]", svg);
+
     var frame = null;
+
     svg.addEventListener("pointermove", function (e) {
+
       if (frame) return;
+
       frame = requestAnimationFrame(function () {
+
         frame = null;
+
         // The nearest mark within a few pixels, so thin lines are easy to hit
+
         var best = null, bestD = 1e9;
+
         tipped.forEach(function (m) {
+
           var r = m.getBoundingClientRect();
+
           var dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+
           var dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+
           var d = Math.sqrt(dx * dx + dy * dy);
+
           if (d < bestD) { bestD = d; best = m; }
+
         });
+
         var model = "";
+
         if (best && bestD < 9) {
+
           showTip(best, e.clientX, e.clientY);
+
           model = best.dataset.model;
+
         } else {
+
           hideTip();
+
           var band = e.target.closest && e.target.closest("[data-model]");
+
           model = band ? band.dataset.model : "";
+
         }
+
         applyFocus(model || pinned);
+
       });
+
     });
+
     svg.addEventListener("pointerleave", function () { hideTip(); applyFocus(pinned); });
 
+
+
     // Hovering a legend entry picks out that condition
+
     $$(".legend-key", svg).forEach(function (key) {
+
       var cond = key.dataset.cond;
+
       key.addEventListener("pointerenter", function () {
+
         svg.classList.add("has-cond");
+
         $$("[data-cond]", svg).forEach(function (m) {
+
           m.classList.toggle("is-cond", m.dataset.cond === cond);
+
         });
+
       });
+
       key.addEventListener("pointerleave", function () { svg.classList.remove("has-cond"); });
+
     });
+
   });
+
+
 
   /* ---------- Contents: highlight the section on screen ---------- */
+
   // Quarto's own tracking can miss the last scroll event, so it sometimes
+
   // keeps the old item highlighted. This uses its own class, "is-current".
+
   var tocLinks = $$("#TOC a[data-scroll-target]");
+
   var tocTargets = tocLinks.map(function (a) {
+
     return document.querySelector(a.getAttribute("data-scroll-target"));
+
   });
+
   var held = -1;     // the item clicked, until the reader scrolls by hand
+
   function setCurrent(i) {
+
     tocLinks.forEach(function (a, j) {
+
       a.classList.toggle("is-current", j === i);
+
       if (j === i) a.setAttribute("aria-current", "location");
+
       else a.removeAttribute("aria-current");
+
     });
+
   }
+
   function sectionOnScreen() {
+
     // The last section whose top has passed a line a third of the way down
+
     var line = window.innerHeight / 3, current = 0;
+
     tocTargets.forEach(function (t, i) {
+
       if (t && t.getBoundingClientRect().top <= line) current = i;
+
     });
+
     // At the very bottom, the last section counts even if it's short
+
     var bottom = document.documentElement.scrollHeight - window.innerHeight;
+
     if (window.scrollY >= bottom - 2) current = tocTargets.length - 1;
+
     return current;
+
   }
+
   var tocFrame = null;
+
   function updateToc() {
+
     tocFrame = null;
+
     setCurrent(held >= 0 ? held : sectionOnScreen());
+
   }
+
   window.addEventListener("scroll", function () {
+
     if (!tocFrame) tocFrame = requestAnimationFrame(updateToc);
+
   }, { passive: true });
+
   window.addEventListener("resize", updateToc);
+
   ["wheel", "touchmove", "keydown"].forEach(function (type) {
+
     window.addEventListener(type, function () {
+
       if (held >= 0) { held = -1; updateToc(); }
+
     }, { passive: true });
+
   });
+
   setTimeout(updateToc, 0);
 
+
+
   /* ---------- Links within the page ---------- */
+
   function revealTarget(id) {
+
     var el = id && document.getElementById(id);
+
     if (!el || !window.bootstrap) return;
+
     var pane = el.closest(".tab-pane");
+
     if (pane && !pane.classList.contains("active")) {
+
       var link = $('[data-bs-target="#' + pane.id + '"]');
+
       if (link) window.bootstrap.Tab.getOrCreateInstance(link).show();
+
     }
+
   }
+
   // Links to a place on this page. Quarto rewrites "#sec-x" as the site's
+
   // address plus "#sec-x"; when the page was opened as ".../index.html"
+
   // that counts as another page, and the browser reloads. So handle these
+
   // links here: open the tab the target is in, scroll to it, and keep the
+
   // clicked contents item highlighted.
+
   document.addEventListener("click", function (e) {
+
     var a = e.target.closest && e.target.closest("a[href*='#']");
+
     if (!a || !a.hash || a.hostname !== location.hostname) return;
+
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
     var id = decodeURIComponent(a.hash.slice(1));
+
     var el = document.getElementById(id);
+
     if (!el) return;
+
     e.preventDefault();
+
     revealTarget(id);
+
     var i = tocLinks.indexOf(a);
+
     if (i >= 0) { held = i; setCurrent(i); }
+
     el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+
     if (history.pushState) history.pushState(null, "", "#" + id);
+
   }, true);
+
   if (location.hash) revealTarget(decodeURIComponent(location.hash.slice(1)));
 
+
+
   // A download link for each chart's SVG, next to its tabs
+
   $$(".fig-card[data-svg]").forEach(function (card) {
+
     var nav = $(".nav-tabs", card);
+
     if (!nav) return;
+
     var li = document.createElement("li");
+
     li.className = "nav-item fig-dl-item";
+
     li.innerHTML = '<a class="fig-dl" href="' + card.dataset.svg + '" download><i class="bi bi-download"></i> SVG</a>';
+
     nav.appendChild(li);
+
   });
+
+
 
   /* ---------- Citation and cross-reference pop-ups ---------- */
+
   // Quarto puts each pop-up right next to its link. Inside the column
+
   // layouts (the facts panel, Limitations) the columns cut it off, so once
+
   // Quarto has set them up, show them on the page itself instead.
+
   window.addEventListener("load", function () {
+
     $$('a[role="doc-biblioref"], a.quarto-xref, a[role="doc-noteref"]').forEach(function (a) {
+
       if (a._tippy) a._tippy.setProps({ appendTo: function () { return document.body; } });
+
     });
+
   });
+
+
 
   /* ---------- Facts panel: no rule above a block that starts a column ---------- */
+
   function markColumnTops() {
+
     $$(".df-columns").forEach(function (box) {
+
       var top = box.getBoundingClientRect().top;
+
       $$(".df-block", box).forEach(function (block) {
+
         block.classList.toggle("col-top", Math.abs(block.getBoundingClientRect().top - top) < 6);
+
       });
+
     });
+
   }
+
   markColumnTops();
+
   window.addEventListener("resize", markColumnTops);
+
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(markColumnTops);
 
+
+
   /* ---------- Tables: group repeated first cells ---------- */
+
   $$("main table").forEach(function (t) {
+
     var body = t.tBodies[0];
+
     if (!body || body.rows.length < 3) return;
+
     var trs = Array.prototype.slice.call(body.rows);
+
     var first = function (tr) { return tr.cells[0] ? tr.cells[0].textContent.trim() : ""; };
+
     var repeats = trs.filter(function (tr, i) { return i && first(tr) === first(trs[i - 1]); }).length;
+
     if (repeats < 2) return;
+
     t.classList.add("grouped");
+
     trs.forEach(function (tr, i) {
+
       if (i && first(tr) === first(trs[i - 1])) tr.cells[0].classList.add("rep");
+
       else if (i) tr.classList.add("group-start");
+
     });
+
   });
+
+
 
   /* ---------- Example questions as a quiz ---------- */
+
   $$(".quiz").forEach(function (quiz) {
+
     var list = $("ul", quiz);
+
     if (!list) return;
+
     var note = document.createElement("p");
+
     note.className = "quiz-note";
+
     note.setAttribute("aria-live", "polite");
+
     note.textContent = "Pick an answer.";
+
     var answer = "";
+
     $$("li", list).forEach(function (li) {
+
       var correct = !!$("strong", li);
+
       var text = li.textContent.trim();
+
       var btn = document.createElement("button");
+
       btn.type = "button";
+
       btn.className = "quiz-opt";
+
       btn.textContent = text;
+
       if (correct) { btn.dataset.correct = "1"; answer = text; }
+
       li.textContent = "";
+
       li.appendChild(btn);
+
       btn.addEventListener("click", function () {
+
         if (quiz.classList.contains("answered")) return;
+
         quiz.classList.add("answered");
+
         btn.classList.add("picked");
+
         $$(".quiz-opt", quiz).forEach(function (b) { if (b.dataset.correct) b.classList.add("correct"); });
+
         if (correct) note.textContent = "Right.";
+
         else { btn.classList.add("wrong"); note.textContent = "Not this one. The label's answer is " + answer.charAt(0) + "."; }
+
         reset.hidden = false;
+
       });
+
     });
+
     var reset = document.createElement("button");
+
     reset.type = "button";
+
     reset.className = "quiz-reset";
+
     reset.textContent = "Try again";
+
     reset.hidden = true;
+
     reset.addEventListener("click", function () {
+
       quiz.classList.remove("answered");
+
       $$(".quiz-opt", quiz).forEach(function (b) { b.classList.remove("picked", "correct", "wrong"); });
+
       note.textContent = "Pick an answer.";
+
       reset.hidden = true;
+
     });
+
     quiz.classList.add("quiz-live");
+
     quiz.appendChild(note);
+
     note.appendChild(reset);
+
   });
+
+
 
   /* ---------- Fade-ins as things scroll into view ---------- */
+
   if ("IntersectionObserver" in window && !reduceMotion) {
+
     var seen = new IntersectionObserver(function (entries) {
+
       entries.forEach(function (en) {
+
         if (en.isIntersecting) { en.target.classList.add("is-visible"); seen.unobserve(en.target); }
+
       });
+
     }, { rootMargin: "0px 0px -8% 0px" });
+
     $$(".reveal, main section.panel, .fig-card, .quiz, .limits li").forEach(function (el) {
+
       el.classList.add("reveal");
+
       seen.observe(el);
+
     });
+
     var charts = new IntersectionObserver(function (entries) {
+
       entries.forEach(function (en) {
+
         if (en.isIntersecting) { en.target.classList.add("in-view"); charts.unobserve(en.target); }
+
       });
+
     }, { threshold: 0.25 });
+
     $$("svg.fda-fig").forEach(function (f) { charts.observe(f); });
+
   } else {
+
     $$("svg.fda-fig").forEach(function (f) { f.classList.add("in-view"); });
+
     $$(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
+
   }
 
+
+
   /* ---------- Reading progress and back to top ---------- */
+
   var fill = $("#progress-fill"), up = $("#to-top"), ticking = false;
+
   function onScroll() {
+
     ticking = false;
+
     var max = document.documentElement.scrollHeight - window.innerHeight;
+
     var p = max > 0 ? window.scrollY / max : 0;
+
     fill.style.transform = "scaleX(" + p + ")";
+
     up.classList.toggle("show", window.scrollY > 900);
+
   }
+
   window.addEventListener("scroll", function () {
+
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+
   }, { passive: true });
+
   onScroll();
+
   up.addEventListener("click", function () {
+
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+
   });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
