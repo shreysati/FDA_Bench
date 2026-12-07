@@ -18,11 +18,14 @@ website:
 format:
   html:
     theme: [cosmo, styles.scss]
+    # The page draws its own title block (the dark "box front" at the top)
+    title-block-style: none
+    page-layout: full
     grid:
-      sidebar-width: 230px
-      body-width: 1180px
-      margin-width: 30px
-      gutter-width: 2rem
+      sidebar-width: 250px
+      body-width: 1880px
+      margin-width: 0px
+      gutter-width: 2.5rem
     toc: true
     toc-title: "Contents"
     toc-location: left
@@ -35,3 +38,6 @@ format:
     smooth-scroll: true
     anchor-sections: false
     lang: en-CA
+    # Light/dark switch, fonts, hover labels, tabs and animations
+    include-in-header: _includes/head.html
+    include-after-body: _includes/site.html

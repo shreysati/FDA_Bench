@@ -1,0 +1,23 @@
+<!-- Pick light or dark before the page draws, so it doesn't flash.
+     A saved choice wins; otherwise follow the computer's setting. -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme = "light";
+    try {
+      theme = localStorage.getItem("fda-theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {}
+    root.setAttribute("data-theme", theme);
+    // "js" turns on the animations. If site.html never runs, take it off
+    // again so nothing stays hidden.
+    root.classList.add("js");
+    setTimeout(function () {
+      if (!window.fdaReady) root.classList.remove("js");
+    }, 3000);
+  })();
+</script>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Roboto+Mono:wght@400;500&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap">

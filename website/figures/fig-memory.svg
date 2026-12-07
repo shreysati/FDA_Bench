@@ -1,416 +1,570 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
-  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="280.8pt" viewBox="0 0 691.2 280.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-04T15:16:30.973013</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
+<svg class="fda-fig fig-memory" xmlns:xlink="http://www.w3.org/1999/xlink" width="561.6pt" height="302.4pt" viewBox="0 0 561.6 302.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+  <style type="text/css">.fig-memory *{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 280.8 
-L 691.2 280.8 
-L 691.2 0 
+ <g id="fig-memory-figure_1">
+  <g id="fig-memory-patch_1">
+   <path d="M 0 302.4 
+L 561.6 302.4 
+L 561.6 0 
 L 0 0 
+L 0 302.4 
 z
-" style="fill: #fdfcf9"/>
+" style="fill: none"/>
   </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 94.550084 248.121829 
-L 373.924859 248.121829 
-L 373.924859 43.774695 
-L 94.550084 43.774695 
+  <g id="fig-memory-axes_1">
+   <g id="fig-memory-patch_2">
+    <path d="M 107.054615 269.252561 
+L 295.409425 269.252561 
+L 295.409425 45.997204 
+L 107.054615 45.997204 
+L 107.054615 269.252561 
 z
-" style="fill: #fdfcf9"/>
+" style="fill: none"/>
    </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <path d="M 94.550084 248.121829 
-L 94.550084 43.774695 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
+   <g id="fig-memory-m0" class="mark" data-model="GPT-6.2 Sol" style="--i: 0">
+    <path d="M 107.054615 51.355333 
+L 295.409425 51.355333 
+L 295.409425 85.290147 
+L 107.054615 85.290147 
+z
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: var(--fig-band, #f0ede6)"/>
+   </g>
+   <g id="fig-memory-m1" class="mark" data-model="DeepSeek V4 Pro" style="--i: 1">
+    <path d="M 107.054615 96.006404 
+L 295.409425 96.006404 
+L 295.409425 129.941219 
+L 107.054615 129.941219 
+z
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: var(--fig-band, #f0ede6)"/>
+   </g>
+   <g id="fig-memory-m2" class="mark" data-model="Claude Haiku 5.5" style="--i: 2">
+    <path d="M 107.054615 140.657476 
+L 295.409425 140.657476 
+L 295.409425 174.59229 
+L 107.054615 174.59229 
+z
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: var(--fig-band, #f0ede6)"/>
+   </g>
+   <g id="fig-memory-m3" class="mark" data-model="Command A+" style="--i: 3">
+    <path d="M 107.054615 185.308547 
+L 295.409425 185.308547 
+L 295.409425 219.243361 
+L 107.054615 219.243361 
+z
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: var(--fig-band, #f0ede6)"/>
+   </g>
+   <g id="fig-memory-m4" class="mark" data-model="Mistral Small 4" style="--i: 4">
+    <path d="M 107.054615 229.959618 
+L 295.409425 229.959618 
+L 295.409425 263.894433 
+L 107.054615 263.894433 
+z
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: var(--fig-band, #f0ede6)"/>
+   </g>
+   <g id="fig-memory-matplotlib.axis_1">
+    <g id="fig-memory-xtick_1">
+     <g id="fig-memory-line2d_1">
+      <path d="M 110.092596 269.252561 
+L 110.092596 45.997204 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
      </g>
-     <g id="line2d_2"/>
-     <g id="text_1">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="94.550084" y="259.63013" transform="rotate(-0 94.550084 259.63013)">−40</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_3">
-      <path d="M 141.112546 248.121829 
-L 141.112546 43.774695 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_4"/>
-     <g id="text_2">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="141.112546" y="259.63013" transform="rotate(-0 141.112546 259.63013)">−20</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_5">
-      <path d="M 187.675009 248.121829 
-L 187.675009 43.774695 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_6"/>
-     <g id="text_3">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="187.675009" y="259.63013" transform="rotate(-0 187.675009 259.63013)">0</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_7">
-      <path d="M 234.237472 248.121829 
-L 234.237472 43.774695 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_8"/>
-     <g id="text_4">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="234.237472" y="259.63013" transform="rotate(-0 234.237472 259.63013)">+20</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_9">
-      <path d="M 280.799934 248.121829 
-L 280.799934 43.774695 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_10"/>
-     <g id="text_5">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="280.799934" y="259.63013" transform="rotate(-0 280.799934 259.63013)">+40</text>
+     <g id="fig-memory-line2d_2"/>
+     <g id="fig-memory-text_1">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="110.092596" y="280.032835" transform="rotate(-0 110.092596 280.032835)">−40</text>
      </g>
     </g>
-    <g id="xtick_6">
-     <g id="line2d_11">
-      <path d="M 327.362397 248.121829 
-L 327.362397 43.774695 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
+    <g id="fig-memory-xtick_2">
+     <g id="fig-memory-line2d_3">
+      <path d="M 140.472404 269.252561 
+L 140.472404 45.997204 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
      </g>
-     <g id="line2d_12"/>
-     <g id="text_6">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="327.362397" y="259.63013" transform="rotate(-0 327.362397 259.63013)">+60</text>
+     <g id="fig-memory-line2d_4"/>
+     <g id="fig-memory-text_2">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="140.472404" y="280.032835" transform="rotate(-0 140.472404 280.032835)">−20</text>
      </g>
     </g>
-    <g id="xtick_7">
-     <g id="line2d_13">
-      <path d="M 373.924859 248.121829 
-L 373.924859 43.774695 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
+    <g id="fig-memory-xtick_3">
+     <g id="fig-memory-line2d_5">
+      <path d="M 170.852212 269.252561 
+L 170.852212 45.997204 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
      </g>
-     <g id="line2d_14"/>
-     <g id="text_7">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="373.924859" y="259.63013" transform="rotate(-0 373.924859 259.63013)">+80</text>
+     <g id="fig-memory-line2d_6"/>
+     <g id="fig-memory-text_3">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="170.852212" y="280.032835" transform="rotate(-0 170.852212 280.032835)">0</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_4">
+     <g id="fig-memory-line2d_7">
+      <path d="M 201.23202 269.252561 
+L 201.23202 45.997204 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_8"/>
+     <g id="fig-memory-text_4">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="201.23202" y="280.032835" transform="rotate(-0 201.23202 280.032835)">+20</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_5">
+     <g id="fig-memory-line2d_9">
+      <path d="M 231.611828 269.252561 
+L 231.611828 45.997204 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_10"/>
+     <g id="fig-memory-text_5">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="231.611828" y="280.032835" transform="rotate(-0 231.611828 280.032835)">+40</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_6">
+     <g id="fig-memory-line2d_11">
+      <path d="M 261.991636 269.252561 
+L 261.991636 45.997204 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_12"/>
+     <g id="fig-memory-text_6">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="261.991636" y="280.032835" transform="rotate(-0 261.991636 280.032835)">+60</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_7">
+     <g id="fig-memory-line2d_13">
+      <path d="M 292.371444 269.252561 
+L 292.371444 45.997204 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_14"/>
+     <g id="fig-memory-text_7">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="292.371444" y="280.032835" transform="rotate(-0 292.371444 280.032835)">+80</text>
      </g>
     </g>
    </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_15"/>
-     <g id="text_8">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="91.050084" y="68.213558" transform="rotate(-0 91.050084 68.213558)">GPT-6.2 Sol</text>
+   <g id="fig-memory-matplotlib.axis_2">
+    <g id="fig-memory-ytick_1">
+     <g id="fig-memory-line2d_15"/>
+     <g id="fig-memory-m5" class="mark" data-model="GPT-6.2 Sol" style="--i: 0">
+      <text style="font-size: 12px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: var(--ink, #121212)" x="99.054615" y="72.690904" transform="rotate(-0 99.054615 72.690904)">GPT-6.2 Sol</text>
      </g>
     </g>
-    <g id="ytick_2">
-     <g id="line2d_16"/>
-     <g id="text_9">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="91.050084" y="109.082985" transform="rotate(-0 91.050084 109.082985)">DeepSeek V4 Pro</text>
+    <g id="fig-memory-ytick_2">
+     <g id="fig-memory-line2d_16"/>
+     <g id="fig-memory-m6" class="mark" data-model="DeepSeek V4 Pro" style="--i: 1">
+      <text style="font-size: 12px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: var(--ink, #121212)" x="99.054615" y="117.341976" transform="rotate(-0 99.054615 117.341976)">DeepSeek V4 Pro</text>
      </g>
     </g>
-    <g id="ytick_3">
-     <g id="line2d_17"/>
-     <g id="text_10">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="91.050084" y="149.952412" transform="rotate(-0 91.050084 149.952412)">Claude Haiku 5.5</text>
+    <g id="fig-memory-ytick_3">
+     <g id="fig-memory-line2d_17"/>
+     <g id="fig-memory-m7" class="mark" data-model="Claude Haiku 5.5" style="--i: 2">
+      <text style="font-size: 12px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: var(--ink, #121212)" x="99.054615" y="161.993047" transform="rotate(-0 99.054615 161.993047)">Claude Haiku 5.5</text>
      </g>
     </g>
-    <g id="ytick_4">
-     <g id="line2d_18"/>
-     <g id="text_11">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="91.050084" y="190.821839" transform="rotate(-0 91.050084 190.821839)">Command A+</text>
+    <g id="fig-memory-ytick_4">
+     <g id="fig-memory-line2d_18"/>
+     <g id="fig-memory-m8" class="mark" data-model="Command A+" style="--i: 3">
+      <text style="font-size: 12px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: var(--ink, #121212)" x="99.054615" y="206.644118" transform="rotate(-0 99.054615 206.644118)">Command A+</text>
      </g>
     </g>
-    <g id="ytick_5">
-     <g id="line2d_19"/>
-     <g id="text_12">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="91.050084" y="231.691266" transform="rotate(-0 91.050084 231.691266)">Mistral Small 4</text>
+    <g id="fig-memory-ytick_5">
+     <g id="fig-memory-line2d_19"/>
+     <g id="fig-memory-m9" class="mark" data-model="Mistral Small 4" style="--i: 4">
+      <text style="font-size: 12px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: var(--ink, #121212)" x="99.054615" y="251.29519" transform="rotate(-0 99.054615 251.29519)">Mistral Small 4</text>
      </g>
     </g>
    </g>
-   <g id="LineCollection_1">
-    <path d="M 210.420772 59.305077 
-L 250.813708 59.305077 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
-    <path d="M 221.130138 100.174504 
-L 269.299006 100.174504 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
-    <path d="M 227.136696 141.04393 
-L 293.744299 141.04393 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
-    <path d="M 325.499898 181.913357 
-L 366.963771 181.913357 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
-    <path d="M 234.237472 222.782784 
-L 280.264466 222.782784 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
+   <g id="fig-memory-line2d_20">
+    <path d="M 170.852212 269.252561 
+L 170.852212 45.997204 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--ink-soft, #545454); stroke-width: 1.2; stroke-linecap: square"/>
    </g>
-   <g id="line2d_20">
-    <path d="M 187.675009 248.121829 
-L 187.675009 43.774695 
-" clip-path="url(#p1ab138e48b)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: square"/>
+   <g id="fig-memory-m10" class="mark" data-model="GPT-6.2 Sol" style="--i: 0" data-title="GPT-6.2 Sol" data-tip="Level 2: read|All answers: +18 points|95% interval +10 to +27|Closed book 95%, drug hidden 77%" data-cond="all">
+    <path d="M 185.692748 60.732058 
+L 212.047232 60.732058 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
    </g>
-   <g id="line2d_21">
+   <g id="fig-memory-m13" class="mark" data-model="DeepSeek V4 Pro" style="--i: 1" data-title="DeepSeek V4 Pro" data-tip="Level 2: read|All answers: +25 points|95% interval +14 to +35|Closed book 91%, drug hidden 67%" data-cond="all">
+    <path d="M 192.680104 105.383129 
+L 224.108015 105.383129 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="fig-memory-m16" class="mark" data-model="Claude Haiku 5.5" style="--i: 2" data-title="Claude Haiku 5.5" data-tip="Level 2: read|All answers: +32 points|95% interval +17 to +46|Closed book 85%, drug hidden 53%" data-cond="all">
+    <path d="M 196.599099 150.034201 
+L 240.057415 150.034201 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="fig-memory-m19" class="mark" data-model="Command A+" style="--i: 3" data-title="Command A+" data-tip="Level 2: read|All answers: +68 points|95% interval +59 to +77|Closed book 74%, drug hidden 5%" data-cond="all">
+    <path d="M 260.776444 194.685272 
+L 287.829663 194.685272 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="fig-memory-m22" class="mark" data-model="Mistral Small 4" style="--i: 4" data-title="Mistral Small 4" data-tip="Level 2: read|All answers: +30 points|95% interval +20 to +40|Closed book 61%, drug hidden 32%" data-cond="all">
+    <path d="M 201.23202 239.336343 
+L 231.26246 239.336343 
+" clip-path="url(#fig-memory-pdce291a354)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="fig-memory-patch_3">
+    <path d="M 107.054615 269.252561 
+L 295.409425 269.252561 
+" style="fill: none; stroke: var(--ink, #121212); stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-memory-m11" class="mark" data-model="GPT-6.2 Sol" style="--i: 0" data-title="GPT-6.2 Sol" data-tip="Level 2: read|All answers: +18 points|95% interval +10 to +27|Closed book 95%, drug hidden 77%" data-cond="all">
     <defs>
-     <path id="m007a8fdc1a" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
+     <path id="fig-memory-m09969a0206" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
 z
-" style="stroke: #000000"/>
+" style="stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
     </defs>
-    <g clip-path="url(#p1ab138e48b)">
-     <use xlink:href="#m007a8fdc1a" x="229.883881" y="59.305077" style="stroke: #000000"/>
-     <use xlink:href="#m007a8fdc1a" x="244.853713" y="100.174504" style="stroke: #000000"/>
-     <use xlink:href="#m007a8fdc1a" x="261.197137" y="141.04393" style="stroke: #000000"/>
-     <use xlink:href="#m007a8fdc1a" x="346.965194" y="181.913357" style="stroke: #000000"/>
-     <use xlink:href="#m007a8fdc1a" x="257.099641" y="222.782784" style="stroke: #000000"/>
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m09969a0206" x="198.391508" y="60.732058" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="patch_3">
-    <path d="M 94.550084 248.121829 
-L 373.924859 248.121829 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="PathCollection_1">
+   <g id="fig-memory-m12" class="mark" data-model="GPT-6.2 Sol" style="--i: 0" data-title="GPT-6.2 Sol" data-tip="Level 2: read|Answered A to D only: +15 points|Closed book 95%, drug hidden on those answers 80%|96% of drug-hidden answers picked A to D" data-cond="answered">
     <defs>
-     <path id="m8d25e15c0c" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
+     <path id="fig-memory-m7414593de1" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
 z
-" style="stroke: #000000; stroke-width: 1.3"/>
+" style="stroke: var(--ink, #121212); stroke-width: 1.8"/>
     </defs>
-    <g clip-path="url(#p1ab138e48b)">
-     <use xlink:href="#m8d25e15c0c" x="223.341855" y="69.113739" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
-     <use xlink:href="#m8d25e15c0c" x="237.24075" y="109.983166" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
-     <use xlink:href="#m8d25e15c0c" x="199.245781" y="150.852593" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
-     <use xlink:href="#m8d25e15c0c" x="149.680039" y="191.72202" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
-     <use xlink:href="#m8d25e15c0c" x="193.984223" y="232.591447" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m7414593de1" x="194.123145" y="75.913422" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
     </g>
    </g>
-   <g id="text_13">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="94.550084" y="35.774695" transform="rotate(-0 94.550084 35.774695)">Level 2: read</text>
+   <g id="fig-memory-m14" class="mark" data-model="DeepSeek V4 Pro" style="--i: 1" data-title="DeepSeek V4 Pro" data-tip="Level 2: read|All answers: +25 points|95% interval +14 to +35|Closed book 91%, drug hidden 67%" data-cond="all">
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m09969a0206" x="208.158616" y="105.383129" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="fig-memory-m15" class="mark" data-model="DeepSeek V4 Pro" style="--i: 1" data-title="DeepSeek V4 Pro" data-tip="Level 2: read|Answered A to D only: +21 points|Closed book 91%, drug hidden on those answers 70%|95% of drug-hidden answers picked A to D" data-cond="answered">
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m7414593de1" x="203.191518" y="120.564494" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="fig-memory-m17" class="mark" data-model="Claude Haiku 5.5" style="--i: 2" data-title="Claude Haiku 5.5" data-tip="Level 2: read|All answers: +32 points|95% interval +17 to +46|Closed book 85%, drug hidden 53%" data-cond="all">
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m09969a0206" x="218.821929" y="150.034201" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="fig-memory-m18" class="mark" data-model="Claude Haiku 5.5" style="--i: 2" data-title="Claude Haiku 5.5" data-tip="Level 2: read|Answered A to D only: +5 points|Closed book 85%, drug hidden on those answers 80%|67% of drug-hidden answers picked A to D" data-cond="answered">
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m7414593de1" x="178.401594" y="165.215565" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="fig-memory-m20" class="mark" data-model="Command A+" style="--i: 3" data-title="Command A+" data-tip="Level 2: read|All answers: +68 points|95% interval +59 to +77|Closed book 74%, drug hidden 5%" data-cond="all">
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m09969a0206" x="274.781535" y="194.685272" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="fig-memory-m21" class="mark" data-model="Command A+" style="--i: 3" data-title="Command A+" data-tip="Level 2: read|Answered A to D only: −16 points|Closed book 74%, drug hidden on those answers 90%|6% of drug-hidden answers picked A to D" data-cond="answered">
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m7414593de1" x="146.062289" y="209.866636" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="fig-memory-m23" class="mark" data-model="Mistral Small 4" style="--i: 4" data-title="Mistral Small 4" data-tip="Level 2: read|All answers: +30 points|95% interval +20 to +40|Closed book 61%, drug hidden 32%" data-cond="all">
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m09969a0206" x="216.148506" y="239.336343" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="fig-memory-m24" class="mark" data-model="Mistral Small 4" style="--i: 4" data-title="Mistral Small 4" data-tip="Level 2: read|Answered A to D only: +3 points|Closed book 61%, drug hidden on those answers 59%|54% of drug-hidden answers picked A to D" data-cond="answered">
+    <g clip-path="url(#fig-memory-pdce291a354)">
+     <use xlink:href="#fig-memory-m7414593de1" x="174.968676" y="254.517708" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="fig-memory-text_8">
+    <text style="font-size: 10.5px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: var(--ink-soft, #545454)" x="218.882688" y="63.449343" transform="rotate(-0 218.882688 63.449343)">All answers</text>
+   </g>
+   <g id="fig-memory-text_9">
+    <text style="font-size: 10.5px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: var(--ink-soft, #545454)" x="200.958602" y="78.633578" transform="rotate(-0 200.958602 78.633578)">Only answers that picked A to D</text>
+   </g>
+   <g id="fig-memory-text_10">
+    <text style="font-style: italic; font-weight: 700; font-size: 12px; font-family: 'Roboto Condensed', 'Arial Narrow', 'DejaVu Sans'; text-anchor: start; fill: var(--ink, #121212)" x="107.054615" y="35.997204" transform="rotate(-0 107.054615 35.997204)">Level 2: read</text>
    </g>
   </g>
-  <g id="axes_2">
-   <g id="patch_4">
-    <path d="M 399.495609 248.121829 
-L 678.870385 248.121829 
-L 678.870385 43.774695 
-L 399.495609 43.774695 
+  <g id="fig-memory-axes_2">
+   <g id="fig-memory-patch_4">
+    <path d="M 364.833894 269.252561 
+L 553.188704 269.252561 
+L 553.188704 45.997204 
+L 364.833894 45.997204 
+L 364.833894 269.252561 
 z
-" style="fill: #fdfcf9"/>
+" style="fill: none"/>
    </g>
-   <g id="matplotlib.axis_3">
-    <g id="xtick_8">
-     <g id="line2d_22">
-      <path d="M 399.495609 248.121829 
-L 399.495609 43.774695 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_23"/>
-     <g id="text_14">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="399.495609" y="259.63013" transform="rotate(-0 399.495609 259.63013)">−40</text>
-     </g>
-    </g>
-    <g id="xtick_9">
-     <g id="line2d_24">
-      <path d="M 446.058072 248.121829 
-L 446.058072 43.774695 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_25"/>
-     <g id="text_15">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="446.058072" y="259.63013" transform="rotate(-0 446.058072 259.63013)">−20</text>
-     </g>
-    </g>
-    <g id="xtick_10">
-     <g id="line2d_26">
-      <path d="M 492.620535 248.121829 
-L 492.620535 43.774695 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_27"/>
-     <g id="text_16">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="492.620535" y="259.63013" transform="rotate(-0 492.620535 259.63013)">0</text>
-     </g>
-    </g>
-    <g id="xtick_11">
-     <g id="line2d_28">
-      <path d="M 539.182997 248.121829 
-L 539.182997 43.774695 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_29"/>
-     <g id="text_17">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="539.182997" y="259.63013" transform="rotate(-0 539.182997 259.63013)">+20</text>
-     </g>
-    </g>
-    <g id="xtick_12">
-     <g id="line2d_30">
-      <path d="M 585.74546 248.121829 
-L 585.74546 43.774695 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_31"/>
-     <g id="text_18">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="585.74546" y="259.63013" transform="rotate(-0 585.74546 259.63013)">+40</text>
-     </g>
-    </g>
-    <g id="xtick_13">
-     <g id="line2d_32">
-      <path d="M 632.307922 248.121829 
-L 632.307922 43.774695 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_33"/>
-     <g id="text_19">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="632.307922" y="259.63013" transform="rotate(-0 632.307922 259.63013)">+60</text>
-     </g>
-    </g>
-    <g id="xtick_14">
-     <g id="line2d_34">
-      <path d="M 678.870385 248.121829 
-L 678.870385 43.774695 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #e2e2e2; stroke-width: 0.8; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_35"/>
-     <g id="text_20">
-      <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #555555" x="678.870385" y="259.63013" transform="rotate(-0 678.870385 259.63013)">+80</text>
-     </g>
-    </g>
+   <g id="fig-memory-m25" class="mark" data-model="GPT-6.2 Sol" style="--i: 0">
+    <path d="M 364.833894 51.355333 
+L 553.188704 51.355333 
+L 553.188704 85.290147 
+L 364.833894 85.290147 
+z
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: var(--fig-band, #f0ede6)"/>
    </g>
-   <g id="matplotlib.axis_4">
-    <g id="ytick_6">
-     <g id="line2d_36"/>
-    </g>
-    <g id="ytick_7">
-     <g id="line2d_37"/>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_38"/>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_39"/>
-    </g>
-    <g id="ytick_10">
-     <g id="line2d_40"/>
-    </g>
+   <g id="fig-memory-m26" class="mark" data-model="DeepSeek V4 Pro" style="--i: 1">
+    <path d="M 364.833894 96.006404 
+L 553.188704 96.006404 
+L 553.188704 129.941219 
+L 364.833894 129.941219 
+z
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: var(--fig-band, #f0ede6)"/>
    </g>
-   <g id="LineCollection_2">
-    <path d="M 500.373185 59.305077 
-L 546.935647 59.305077 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
-    <path d="M 527.495819 100.174504 
-L 593.49811 100.174504 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
-    <path d="M 527.542382 141.04393 
-L 597.386075 141.04393 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
-    <path d="M 513.969424 181.913357 
-L 572.172502 181.913357 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
-    <path d="M 513.969424 222.782784 
-L 570.216879 222.782784 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
+   <g id="fig-memory-m27" class="mark" data-model="Claude Haiku 5.5" style="--i: 2">
+    <path d="M 364.833894 140.657476 
+L 553.188704 140.657476 
+L 553.188704 174.59229 
+L 364.833894 174.59229 
+z
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: var(--fig-band, #f0ede6)"/>
    </g>
-   <g id="line2d_41">
-    <path d="M 492.620535 248.121829 
-L 492.620535 43.774695 
-" clip-path="url(#p36a8663f88)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: square"/>
+   <g id="fig-memory-m28" class="mark" data-model="Command A+" style="--i: 3">
+    <path d="M 364.833894 185.308547 
+L 553.188704 185.308547 
+L 553.188704 219.243361 
+L 364.833894 219.243361 
+z
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: var(--fig-band, #f0ede6)"/>
    </g>
-   <g id="line2d_42">
-    <g clip-path="url(#p36a8663f88)">
-     <use xlink:href="#m007a8fdc1a" x="521.722074" y="59.305077" style="stroke: #000000"/>
-     <use xlink:href="#m007a8fdc1a" x="558.576263" y="100.174504" style="stroke: #000000"/>
-     <use xlink:href="#m007a8fdc1a" x="562.464228" y="141.04393" style="stroke: #000000"/>
-     <use xlink:href="#m007a8fdc1a" x="543.070963" y="181.913357" style="stroke: #000000"/>
-     <use xlink:href="#m007a8fdc1a" x="541.115339" y="222.782784" style="stroke: #000000"/>
+   <g id="fig-memory-m29" class="mark" data-model="Mistral Small 4" style="--i: 4">
+    <path d="M 364.833894 229.959618 
+L 553.188704 229.959618 
+L 553.188704 263.894433 
+L 364.833894 263.894433 
+z
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: var(--fig-band, #f0ede6)"/>
+   </g>
+   <g id="fig-memory-matplotlib.axis_3">
+    <g id="fig-memory-xtick_8">
+     <g id="fig-memory-line2d_21">
+      <path d="M 367.871875 269.252561 
+L 367.871875 45.997204 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_22"/>
+     <g id="fig-memory-text_11">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="367.871875" y="280.032835" transform="rotate(-0 367.871875 280.032835)">−40</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_9">
+     <g id="fig-memory-line2d_23">
+      <path d="M 398.251683 269.252561 
+L 398.251683 45.997204 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_24"/>
+     <g id="fig-memory-text_12">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="398.251683" y="280.032835" transform="rotate(-0 398.251683 280.032835)">−20</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_10">
+     <g id="fig-memory-line2d_25">
+      <path d="M 428.631491 269.252561 
+L 428.631491 45.997204 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_26"/>
+     <g id="fig-memory-text_13">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="428.631491" y="280.032835" transform="rotate(-0 428.631491 280.032835)">0</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_11">
+     <g id="fig-memory-line2d_27">
+      <path d="M 459.011299 269.252561 
+L 459.011299 45.997204 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_28"/>
+     <g id="fig-memory-text_14">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="459.011299" y="280.032835" transform="rotate(-0 459.011299 280.032835)">+20</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_12">
+     <g id="fig-memory-line2d_29">
+      <path d="M 489.391107 269.252561 
+L 489.391107 45.997204 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_30"/>
+     <g id="fig-memory-text_15">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="489.391107" y="280.032835" transform="rotate(-0 489.391107 280.032835)">+40</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_13">
+     <g id="fig-memory-line2d_31">
+      <path d="M 519.770915 269.252561 
+L 519.770915 45.997204 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_32"/>
+     <g id="fig-memory-text_16">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="519.770915" y="280.032835" transform="rotate(-0 519.770915 280.032835)">+60</text>
+     </g>
+    </g>
+    <g id="fig-memory-xtick_14">
+     <g id="fig-memory-line2d_33">
+      <path d="M 550.150723 269.252561 
+L 550.150723 45.997204 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--fig-grid, #dcd8cf); stroke-linecap: square"/>
+     </g>
+     <g id="fig-memory-line2d_34"/>
+     <g id="fig-memory-text_17">
+      <text style="font-size: 10px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink-soft, #545454)" x="550.150723" y="280.032835" transform="rotate(-0 550.150723 280.032835)">+80</text>
+     </g>
     </g>
    </g>
-   <g id="patch_5">
-    <path d="M 399.495609 248.121829 
-L 678.870385 248.121829 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="PathCollection_2">
-    <g clip-path="url(#p36a8663f88)">
-     <use xlink:href="#m8d25e15c0c" x="509.336459" y="69.113739" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
-     <use xlink:href="#m8d25e15c0c" x="553.710486" y="109.983166" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
-     <use xlink:href="#m8d25e15c0c" x="507.427398" y="150.852593" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
-     <use xlink:href="#m8d25e15c0c" x="442.170106" y="191.72202" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
-     <use xlink:href="#m8d25e15c0c" x="485.123978" y="232.591447" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
+   <g id="fig-memory-matplotlib.axis_4">
+    <g id="fig-memory-ytick_6">
+     <g id="fig-memory-line2d_35"/>
+    </g>
+    <g id="fig-memory-ytick_7">
+     <g id="fig-memory-line2d_36"/>
+    </g>
+    <g id="fig-memory-ytick_8">
+     <g id="fig-memory-line2d_37"/>
+    </g>
+    <g id="fig-memory-ytick_9">
+     <g id="fig-memory-line2d_38"/>
+    </g>
+    <g id="fig-memory-ytick_10">
+     <g id="fig-memory-line2d_39"/>
     </g>
    </g>
-   <g id="text_21">
-    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="399.495609" y="35.774695" transform="rotate(-0 399.495609 35.774695)">Level 3: reason</text>
+   <g id="fig-memory-line2d_40">
+    <path d="M 428.631491 269.252561 
+L 428.631491 45.997204 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--ink-soft, #545454); stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="fig-memory-m30" class="mark" data-model="GPT-6.2 Sol" style="--i: 0" data-title="GPT-6.2 Sol" data-tip="Level 3: reason|All answers: +12 points|95% interval +3 to +23|Closed book 98%, drug hidden 86%" data-cond="all">
+    <path d="M 433.689729 60.732058 
+L 464.069537 60.732058 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="fig-memory-m33" class="mark" data-model="DeepSeek V4 Pro" style="--i: 1" data-title="DeepSeek V4 Pro" data-tip="Level 3: reason|All answers: +28 points|95% interval +15 to +43|Closed book 89%, drug hidden 61%" data-cond="all">
+    <path d="M 451.385967 105.383129 
+L 494.449345 105.383129 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="fig-memory-m36" class="mark" data-model="Claude Haiku 5.5" style="--i: 2" data-title="Claude Haiku 5.5" data-tip="Level 3: reason|All answers: +30 points|95% interval +15 to +45|Closed book 71%, drug hidden 41%" data-cond="all">
+    <path d="M 451.416347 150.034201 
+L 496.986059 150.034201 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="fig-memory-m39" class="mark" data-model="Command A+" style="--i: 3" data-title="Command A+" data-tip="Level 3: reason|All answers: +22 points|95% interval +9 to +34|Closed book 32%, drug hidden 11%" data-cond="all">
+    <path d="M 442.560633 194.685272 
+L 480.535393 194.685272 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="fig-memory-m42" class="mark" data-model="Mistral Small 4" style="--i: 4" data-title="Mistral Small 4" data-tip="Level 3: reason|All answers: +21 points|95% interval +9 to +33|Closed book 43%, drug hidden 22%" data-cond="all">
+    <path d="M 442.560633 239.336343 
+L 479.259441 239.336343 
+" clip-path="url(#fig-memory-p3838ca41c6)" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="fig-memory-patch_5">
+    <path d="M 364.833894 269.252561 
+L 553.188704 269.252561 
+" style="fill: none; stroke: var(--ink, #121212); stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fig-memory-m31" class="mark" data-model="GPT-6.2 Sol" style="--i: 0" data-title="GPT-6.2 Sol" data-tip="Level 3: reason|All answers: +12 points|95% interval +3 to +23|Closed book 98%, drug hidden 86%" data-cond="all">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m09969a0206" x="447.618871" y="60.732058" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="fig-memory-m32" class="mark" data-model="GPT-6.2 Sol" style="--i: 0" data-title="GPT-6.2 Sol" data-tip="Level 3: reason|Answered A to D only: +7 points|Closed book 98%, drug hidden on those answers 91%|94% of drug-hidden answers picked A to D" data-cond="answered">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m7414593de1" x="439.537842" y="75.913422" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="fig-memory-m34" class="mark" data-model="DeepSeek V4 Pro" style="--i: 1" data-title="DeepSeek V4 Pro" data-tip="Level 3: reason|All answers: +28 points|95% interval +15 to +43|Closed book 89%, drug hidden 61%" data-cond="all">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m09969a0206" x="471.664489" y="105.383129" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="fig-memory-m35" class="mark" data-model="DeepSeek V4 Pro" style="--i: 1" data-title="DeepSeek V4 Pro" data-tip="Level 3: reason|Answered A to D only: +26 points|Closed book 89%, drug hidden on those answers 63%|97% of drug-hidden answers picked A to D" data-cond="answered">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m7414593de1" x="468.489799" y="120.564494" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="fig-memory-m37" class="mark" data-model="Claude Haiku 5.5" style="--i: 2" data-title="Claude Haiku 5.5" data-tip="Level 3: reason|All answers: +30 points|95% interval +15 to +45|Closed book 71%, drug hidden 41%" data-cond="all">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m09969a0206" x="474.201203" y="150.034201" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="fig-memory-m38" class="mark" data-model="Claude Haiku 5.5" style="--i: 2" data-title="Claude Haiku 5.5" data-tip="Level 3: reason|Answered A to D only: +6 points|Closed book 71%, drug hidden on those answers 64%|63% of drug-hidden answers picked A to D" data-cond="answered">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m7414593de1" x="438.29227" y="165.215565" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="fig-memory-m40" class="mark" data-model="Command A+" style="--i: 3" data-title="Command A+" data-tip="Level 3: reason|All answers: +22 points|95% interval +9 to +34|Closed book 32%, drug hidden 11%" data-cond="all">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m09969a0206" x="461.548013" y="194.685272" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="fig-memory-m41" class="mark" data-model="Command A+" style="--i: 3" data-title="Command A+" data-tip="Level 3: reason|Answered A to D only: −22 points|Closed book 32%, drug hidden on those answers 54%|20% of drug-hidden answers picked A to D" data-cond="answered">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m7414593de1" x="395.714969" y="209.866636" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="fig-memory-m43" class="mark" data-model="Mistral Small 4" style="--i: 4" data-title="Mistral Small 4" data-tip="Level 3: reason|All answers: +21 points|95% interval +9 to +33|Closed book 43%, drug hidden 22%" data-cond="all">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m09969a0206" x="460.272061" y="239.336343" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
+    </g>
+   </g>
+   <g id="fig-memory-m44" class="mark" data-model="Mistral Small 4" style="--i: 4" data-title="Mistral Small 4" data-tip="Level 3: reason|Answered A to D only: −3 points|Closed book 43%, drug hidden on those answers 47%|48% of drug-hidden answers picked A to D" data-cond="answered">
+    <g clip-path="url(#fig-memory-p3838ca41c6)">
+     <use xlink:href="#fig-memory-m7414593de1" x="423.740342" y="254.517708" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="fig-memory-text_18">
+    <text style="font-style: italic; font-weight: 700; font-size: 12px; font-family: 'Roboto Condensed', 'Arial Narrow', 'DejaVu Sans'; text-anchor: start; fill: var(--ink, #121212)" x="364.833894" y="35.997204" transform="rotate(-0 364.833894 35.997204)">Level 3: reason</text>
    </g>
   </g>
-  <g id="text_22">
-   <text style="font-size: 10.5px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="345.6" y="275.589838" transform="rotate(-0 345.6 275.589838)">Closed-book score minus drug-hidden score (percentage points)</text>
+  <g id="fig-memory-text_19">
+   <text style="font-size: 12px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--ink, #121212)" x="280.8" y="296.874135" transform="rotate(-0 280.8 296.874135)">Closed-book score minus drug-hidden score (percentage points)</text>
   </g>
-  <g id="legend_1">
-   <g id="LineCollection_3">
-    <path d="M 15.4 14.064531 
-L 26.4 14.064531 
-" style="fill: none; stroke: #000000; stroke-width: 1.4"/>
-   </g>
-   <g id="line2d_43"/>
-   <g id="line2d_44">
+  <g id="fig-memory-legend_1">
+   <g id="fig-memory-m46" class="legend-key" data-cond="all">
+    <path d="M 9.45 13.425234 
+L 17.85 13.425234 
+L 26.25 13.425234 
+" style="fill: none; stroke: var(--ink, #121212); stroke-width: 2.2; stroke-linecap: square"/>
     <g>
-     <use xlink:href="#m007a8fdc1a" x="20.9" y="14.064531" style="stroke: #000000"/>
+     <use xlink:href="#fig-memory-m09969a0206" x="17.85" y="13.425234" style="fill: var(--ink, #121212); stroke: var(--fig-band, #f0ede6); stroke-width: 1.4"/>
     </g>
    </g>
-   <g id="text_23">
-    <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="35.2" y="17.914531" transform="rotate(-0 35.2 17.914531)">All answers</text>
+   <g id="fig-memory-m45" class="legend-key" data-cond="all">
+    <text style="font-size: 10.5px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: var(--ink, #121212)" x="31.5" y="17.100234" transform="rotate(-0 31.5 17.100234)">All answers, with 95% interval</text>
    </g>
-   <g id="PathCollection_3">
+   <g id="fig-memory-m48" class="legend-key" data-cond="answered">
+    <path d="M 189.283828 13.425234 
+L 197.683828 13.425234 
+L 206.083828 13.425234 
+" style="fill: none"/>
     <g>
-     <use xlink:href="#m8d25e15c0c" x="117.839219" y="15.027031" style="fill: #fdfcf9; stroke: #000000; stroke-width: 1.3"/>
+     <use xlink:href="#fig-memory-m7414593de1" x="197.683828" y="13.425234" style="fill: var(--fig-band, #f0ede6); stroke: var(--ink, #121212); stroke-width: 1.8"/>
     </g>
    </g>
-   <g id="text_24">
-    <text style="font-size: 11px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="132.139219" y="17.914531" transform="rotate(-0 132.139219 17.914531)">Only answers that picked A to D</text>
+   <g id="fig-memory-m47" class="legend-key" data-cond="answered">
+    <text style="font-size: 10.5px; font-family: 'Roboto', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: var(--ink, #121212)" x="211.333828" y="17.100234" transform="rotate(-0 211.333828 17.100234)">Only answers that picked A to D</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p1ab138e48b">
-   <rect x="94.550084" y="43.774695" width="279.374776" height="204.347134"/>
+  <clipPath id="fig-memory-pdce291a354">
+   <rect x="107.054615" y="45.997204" width="188.35481" height="223.255357"/>
   </clipPath>
-  <clipPath id="p36a8663f88">
-   <rect x="399.495609" y="43.774695" width="279.374776" height="204.347134"/>
+  <clipPath id="fig-memory-p3838ca41c6">
+   <rect x="364.833894" y="45.997204" width="188.35481" height="223.255357"/>
   </clipPath>
  </defs>
 </svg>

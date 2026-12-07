@@ -1,321 +1,1090 @@
 /*-- scss:defaults --*/
 
-// The page is set like the "Drug Facts" panel on an over-the-counter
-// medicine: black condensed type on white, a heavy black frame, bold italic
-// headings with thick rules above them, square bullets, dot leaders, and one
-// yellow band for the part that matters most. The only other colours are
-// the three condition colours in the charts.
+// The page is a medicine box. The top is the box front: the name and the
+// question on a plain panel with a yellow band. Below it, every section is a
+// "Drug Facts" panel from the back of the box: black condensed bold italic
+// headings, heavy rules, square bullets, dot leaders and a yellow band for
+// the part that matters most. Colours come from CSS variables so the light
+// and dark versions share one set of rules. The only other colours are the
+// three condition colours from the charts (blue, orange, green), which the
+// text also uses to point at them.
 
-@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap");
-
-$ink: #000000;
-$ink-soft: #4a4a4a;
-// The panel is an off-white label stuck on a light grey-beige box, so the
-// page isn't a sheet of pure white
-$paper: #fdfcf9;
-$box: #e7e4dc;
 $condensed: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
-$band: #fff1a1;
-$link: #1b64be;
+$mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-$body-bg: $box;
-$body-color: #161616;
-$link-color: $link;
+// Bootstrap needs real colours to build its theme; the rules below swap
+// them for the CSS variables
+$body-bg: #e6e2d9;
+$body-color: #1c1c1c;
+$link-color: #1a5fb4;
 $font-family-sans-serif: "Roboto", Arial, sans-serif;
 $font-family-base: $font-family-sans-serif;
 $headings-font-family: $condensed;
-$font-size-base: 1.04rem;
-$line-height-base: 1.6;
-$toc-color: $ink-soft;
-$border-color: $ink;
-$table-border-color: $ink;
+$font-size-base: 1.05rem;
+$line-height-base: 1.62;
+$border-color: #121212;
+$table-border-color: #121212;
 
 /*-- scss:rules --*/
 
+// ---- Colours, light and dark ----
+:root,
+[data-theme="light"] {
+  --page: #e6e2d9;
+  --page-dot: rgba(60, 45, 20, 0.07);
+  --paper: #fbfaf6;
+  --paper-2: #f2efe8;
+  --ink: #121212;
+  --text: #1c1c1c;
+  --ink-soft: #545454;
+  --rule: #121212;
+  --hair: #d3cec4;
+  --band: #fff0a0;
+  --band-ink: #121212;
+  --link: #1a5fb4;
+  --row-hover: rgba(18, 18, 18, 0.045);
+  --focus-row: #fff6c7;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 18px 40px -22px rgba(60, 40, 0, 0.35);
+  --hero-bg: #121212;
+  --hero-ink: #f7f4ec;
+  --hero-soft: #b8b3a8;
+  --hero-line: #3a3a3a;
+  --progress: #121212;
+  // Chart colours; the same names are used inside the SVGs
+  --fig-grid: #dcd8cf;
+  --fig-band: #f0ede6;
+  --c-label: #257de0;
+  --c-closed: #f47230;
+  --c-hidden: #00b894;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --page: #0e1012;
+  --page-dot: rgba(255, 255, 255, 0.035);
+  --paper: #191c20;
+  --paper-2: #22262b;
+  --ink: #edebe5;
+  --text: #dcdad4;
+  --ink-soft: #a4a7ad;
+  --rule: #d6d3cb;
+  --hair: #353a41;
+  --band: #ecd15b;
+  --band-ink: #121212;
+  --link: #8cbcff;
+  --row-hover: rgba(255, 255, 255, 0.045);
+  --focus-row: rgba(236, 209, 91, 0.14);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 22px 50px -24px rgba(0, 0, 0, 0.9);
+  --hero-bg: #050607;
+  --hero-ink: #f3f1ea;
+  --hero-soft: #9a9ea5;
+  --hero-line: #2b2f35;
+  --progress: #ecd15b;
+  // Dark steps of the same three hues, checked on the dark panel
+  --fig-grid: #30353c;
+  --fig-band: #22262b;
+  --c-label: #338ced;
+  --c-closed: #e76624;
+  --c-hidden: #00a888;
+  color-scheme: dark;
+}
+
+// A short fade when the switch is pressed (not on page load)
+.theme-anim,
+.theme-anim *,
+.theme-anim *::before,
+.theme-anim *::after {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease,
+    fill 0.4s ease, stroke 0.4s ease !important;
+}
+
+// ---- Page ----
 body {
+  background-color: var(--page);
+  background-image: radial-gradient(var(--page-dot) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  color: var(--text);
   font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--link);
+  text-decoration-thickness: 2px;
+}
+::selection {
+  background: var(--band);
+  color: var(--band-ink);
+}
+code,
+p code:not(.sourceCode),
+li code:not(.sourceCode),
+td code:not(.sourceCode) {
+  font-family: $mono;
+  color: var(--ink) !important;
+  background: var(--paper-2) !important;
+  border-radius: 4px;
+  padding: 0.08em 0.35em;
+  font-size: 0.86em;
+}
+strong {
+  color: var(--ink);
 }
 
-// ---- Title ----
-#title-block-header {
-  margin-bottom: 0.6rem;
+// Use the width of big screens; centre the whole thing
+#quarto-content.page-layout-full {
+  max-width: 2400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 1.6rem;
 }
-h1.title {
+main.content {
+  max-width: 1900px;
+  padding-bottom: 2rem;
+}
+
+// ---- Box front (the title panel) ----
+// The same frame as the panels below, with a yellow band along the top
+// like the colour strip on a medicine carton
+.hero {
+  position: relative;
+  background: var(--paper);
+  border: 4px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 2.4rem clamp(1.1rem, 2.4vw, 2.6rem) 1.2rem;
+  margin: 0 0 2rem;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 12px;
+    background: var(--band);
+    border-bottom: 2px solid var(--rule);
+  }
+}
+.hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.hero-title {
   font-family: $condensed;
   font-weight: 900;
   font-style: italic;
-  font-size: 2.6rem;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
 }
-.subtitle {
-  font-size: 1.25rem;
-  color: $ink;
-}
-.quarto-title-meta-heading {
-  font-family: $condensed;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-// ---- The panel ----
-// Each section is a slice of one framed panel: black sides on every slice,
-// a black top on the first and a black bottom on the last.
-section.df-sec {
-  border-left: 5px solid $ink;
-  border-right: 5px solid $ink;
-  padding: 0.3rem 1.8rem 0.8rem;
-  margin: 0 !important;
-  background: $paper;
-}
-section.df-top {
-  border-top: 5px solid $ink;
-  margin-top: 1.4rem !important;
-}
-section.df-bottom {
-  border-bottom: 5px solid $ink;
-  margin-bottom: 2.2rem !important;
-  padding-bottom: 0.9rem;
-}
-
-// Section headings ("Findings", "Uncertainty") with a thick rule above
-section.df-sec > h2 {
-  font-family: $condensed;
-  font-weight: 900;
-  font-style: italic;
-  font-size: 1.75rem;
-  letter-spacing: -0.005em;
-  text-transform: none;
-  border-top: 4px solid $ink;
-  border-bottom: none;
-  padding-top: 0.3rem;
-  margin: 1.6rem 0 0.6rem;
-}
-section.df-sec h3 {
+.hero-tag {
+  border: 2px solid var(--rule);
+  color: var(--ink);
   font-family: $condensed;
   font-weight: 800;
-  font-size: 1.2rem;
-  border-top: 1px solid $ink;
-  padding-top: 0.3rem;
-  margin-top: 1.2rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  margin-top: 0.6rem;
+}
+.hero-sub {
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 38em;
+  margin: 0.7rem 0 1.4rem;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  border-top: 4px solid var(--rule);
+  padding-top: 0.6rem;
+  margin: 0;
+  font-weight: 500;
+  color: var(--ink-soft);
 }
 
-// Panel title: "Benchmark Facts"
-section.df-facts > h2 {
-  font-size: 2.3rem;
-  border-top: none;
-  border-bottom: 2px solid $ink;
-  padding: 0.15rem 0 0.1rem;
-  margin: 0 0 0.1rem;
+// Quarto's own title block; the box front replaces it
+#title-block-header {
+  display: none;
 }
 
-// The second panel starts with "Benchmark Facts (continued)"
-section.df-cont::before {
-  content: "Benchmark Facts (continued)";
-  display: block;
+// ---- Panels: one per section ----
+main section.panel {
+  counter-increment: panel;
+  position: relative;
+  background: var(--paper);
+  border: 4px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1.3rem clamp(1.1rem, 2.4vw, 2.6rem) 2rem;
+  margin: 0 0 2rem;
+}
+main {
+  counter-reset: panel;
+}
+// A little room above a section or figure when a link scrolls to it
+main section.panel,
+main div.quarto-float {
+  scroll-margin-top: 1.2rem;
+}
+main section.panel > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
   font-family: $condensed;
   font-weight: 900;
   font-style: italic;
-  font-size: 1.6rem;
-  border-bottom: 2px solid $ink;
-  padding: 0.2rem 0 0.1rem;
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  border-bottom: 4px solid var(--rule);
+  padding: 0 0 0.45rem;
+  margin: 0 0 1.2rem;
+  // Panel number on the right, like a lot number
+  &::after {
+    content: "No. " counter(panel, decimal-leading-zero);
+    margin-left: auto;
+    font-family: $condensed;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
 }
-section.df-cont > h2 {
-  border-top: none;
-  margin-top: 0.5rem;
+main section.panel h3 {
+  font-family: $condensed;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--ink);
+  border-top: 2px solid var(--rule);
+  padding-top: 0.5rem;
+  margin: 2rem 0 0.8rem;
 }
 .header-section-number {
   display: none;
 }
 
-// Smaller headings for the blocks in the facts panel
-.df-h {
-  font-family: $condensed;
-  font-weight: 900;
-  font-style: italic;
-  font-size: 1.45rem;
-  margin-right: 0.35rem;
+// Square bullets everywhere in the panels
+main section.panel ul {
+  list-style: none;
+  padding-left: 1.15em;
+  margin-bottom: 0.6rem;
 }
-.df-h-plain {
-  font-family: $condensed;
-  font-weight: 800;
-  font-style: italic;
-  font-size: 1.25rem;
+main section.panel ul > li {
+  position: relative;
+  margin-bottom: 0.25rem;
+}
+main section.panel ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.62em;
+  width: 0.45em;
+  height: 0.45em;
+  background: var(--ink);
 }
 
-// Two columns with a heavy rule between them, like the printed panel
-.df-columns {
-  column-count: 2;
-  column-gap: 2.8rem;
-  column-rule: 4px solid $ink;
-}
-@media (max-width: 900px) {
-  .df-columns {
-    column-count: 1;
+// ...but not on the Chart / Numbers tabs
+main section.panel ul.nav {
+  padding-left: 0;
+  > li::before {
+    content: none;
   }
 }
 
-// One block of the facts panel; blocks are split by thick rules
+// Text that points at a condition carries its chart colour as a dot
+.cond {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.cond::before,
+.swatch::before {
+  content: "";
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+  margin-right: 0.32em;
+  vertical-align: 0.02em;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.c-label { --c: var(--c-label); }
+.c-closed { --c: var(--c-closed); }
+.c-hidden { --c: var(--c-hidden); }
+.c-edit::before {
+  border-radius: 1px;
+}
+
+// ---- Benchmark Facts ----
+section.facts > h2 {
+  font-size: clamp(2.5rem, 4vw, 3.6rem);
+  border-bottom-width: 7px;
+}
+// Columns as on the printed panel: as many as fit, up to three, split by
+// heavy rules. Each block has a rule above it; the panel clips the rules
+// that land at the top of a column, so no column starts with a double line.
+.df-columns {
+  columns: 3 340px;
+  column-gap: 2.8rem;
+  column-rule: 3px solid var(--rule);
+  overflow: hidden;
+}
 .df-block {
-  border-top: 3px solid $ink;
-  padding: 0.45rem 0 0.8rem;
   break-inside: avoid;
+  position: relative;
+  margin-top: 3px;
+  padding: 0.75rem 0 1rem;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -3px;
+    height: 3px;
+    background: var(--rule);
+  }
   p {
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.5rem;
   }
 }
 .df-columns > .df-block:first-child {
-  border-top: none;
+  margin-top: 0;
 }
-// A thin rule inside a block, as between parts of "Warnings"
-.df-sub {
-  border-top: 1px solid $ink;
-  padding-top: 0.25rem;
-  margin-top: 0.35rem;
+// Set by the page script on blocks that start a column
+.df-block.col-top::before {
+  display: none;
 }
-
-// "Active ingredient ...... Purpose" rows with a dot leader. Quarto puts
-// the text in a <p>, so the flex layout goes on that.
-.df-head-row > p,
+.df-h {
+  display: block;
+  font-family: $condensed;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.df-h-note {
+  font-weight: 700;
+  font-size: 0.8em;
+  color: var(--ink-soft);
+}
+// Small label inside a block ("Models tested", "Why it matters")
+.df-label {
+  display: block;
+  font-family: $condensed;
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin: 0.9rem 0 0.35rem;
+}
+// "Active ingredients ...... Purpose"
+.df-head-row > p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+}
+.df-head-row .df-h {
+  display: inline;
+}
 .df-row > p {
   display: flex;
   align-items: baseline;
-  gap: 0.25rem;
+  gap: 0.3rem;
   margin: 0;
-}
-.df-head-row .df-right {
-  margin-left: auto;
+  padding: 0.12rem 0;
 }
 .df-row .dots {
   flex: 1 1 1rem;
-  border-bottom: 2px dotted $ink;
+  border-bottom: 2px dotted currentColor;
   transform: translateY(-0.3em);
   min-width: 1rem;
+  opacity: 0.7;
 }
 .df-row .df-right {
   text-align: right;
+  font-weight: 500;
 }
-
-// The yellow band
 .df-band {
-  background: $band;
-  margin: 0.2rem -0.4rem;
-  padding: 0.25rem 0.4rem;
+  background: var(--band);
+  color: var(--band-ink);
+  margin: 0.35rem -0.6rem 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 4px;
+}
+.df-sub {
+  border-top: 1.5px solid var(--rule);
+  padding-top: 0.45rem;
+  margin-top: 0.6rem;
 }
 
-// Square bullets
-.df-sec ul {
-  list-style: none;
-  padding-left: 1.05em;
-  margin-bottom: 0.3rem;
+// Model names as buttons; pressing one highlights that model everywhere
+.chips > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.1rem 0 0.4rem;
 }
-.df-sec ul > li {
-  position: relative;
-  margin-bottom: 0.1rem;
-}
-.df-sec ul > li::before {
-  content: "\25A0";
-  position: absolute;
-  left: -1.05em;
-  top: 0.05em;
-  font-size: 0.85em;
-}
-// Bullets that run on in one line, as in "Uses"
-.df-inline ul {
-  padding-left: 0;
-}
-.df-inline ul > li {
-  display: inline;
-  margin-right: 0.9rem;
-  padding-left: 1em;
-}
-.df-inline ul > li::before {
-  left: 0;
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.18rem 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+  &::before {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    background: var(--ink);
+  }
+  &:hover {
+    transform: translateY(-1px);
+    background: var(--paper-2);
+  }
+  &[aria-pressed="true"] {
+    background: var(--band);
+    color: var(--band-ink);
+    border-color: var(--band-ink);
+    &::before {
+      background: var(--band-ink);
+    }
+  }
+  &:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
 }
 
-// "Directions": two columns split by a vertical rule
+// Warning stickers, like the coloured labels a pharmacy adds to a bottle
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--band);
+  color: var(--band-ink);
+  font-family: $condensed;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.55rem 0.1rem 0.3rem;
+  border-radius: 4px;
+  margin-right: 0.35rem;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+  &::before {
+    content: "!";
+    display: inline-grid;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background: var(--band-ink);
+    color: var(--band);
+    font-style: normal;
+    font-size: 0.75rem;
+  }
+}
+
+// "Directions" table
 .df-directions table {
-  border-top: 1px solid $ink;
-  border-bottom: none;
-  margin: 0.3rem 0 0;
+  margin: 0.5rem 0 0;
   font-size: 0.95rem;
+  border-top: 1.5px solid var(--rule);
+  border-bottom: none;
 }
 .df-directions thead {
   display: none;
 }
 .df-directions td {
-  border-bottom: 1px solid $ink !important;
+  border-bottom: 1.5px solid var(--rule) !important;
   vertical-align: top;
+  white-space: normal !important;
+  padding: 0.4rem 0.6rem !important;
 }
 .df-directions td:first-child {
-  border-right: 1px solid $ink;
-  width: 34%;
-}
-.df-directions code {
-  font-size: 0.85em;
-  color: $ink;
-  background: #efede6;
-  word-break: break-word;
+  border-right: 1.5px solid var(--rule);
+  width: 36%;
+  font-weight: 500;
 }
 
-// Notes to self while writing; delete them before submitting
-.todo {
-  border: 1px dashed #9a9a9a;
-  background: #f3f1ea;
-  color: $ink-soft;
-  padding: 0.55rem 0.85rem;
-  font-size: 0.92rem;
-  margin: 0.6rem 0 1rem;
+// References and contact details under their headings
+.df-refs ul {
+  font-size: 0.95rem;
+  li {
+    margin-bottom: 0.15rem;
+  }
+}
+.df-contact p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  a {
+    display: block;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .bi {
+    margin-right: 0.45rem;
+  }
+  .bi {
+    color: var(--ink);
+  }
 }
 
-// ---- Figures and tables ----
+// ---- Prose layouts ----
+// Every section has the same rhythm: text in two balanced columns with a
+// rule between them, like the label, then a full-width row with the
+// chart or tables it talks about. Paragraphs never sit beside a taller
+// block, so the gap between them is always the same.
+.lead {
+  font-size: 1.22rem;
+  line-height: 1.55;
+  max-width: 78ch;
+  color: var(--ink);
+  margin-bottom: 1.4rem;
+}
+.prose-cols {
+  column-gap: 3rem;
+  column-rule: 1.5px solid var(--hair);
+  orphans: 3;
+  widows: 3;
+  margin-bottom: 1.8rem;
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 1300px) {
+  .prose-cols {
+    columns: 2;
+  }
+}
+@media (max-width: 1299.98px) {
+  .prose-cols {
+    max-width: 82ch;
+  }
+}
+// A chart or a single table: caption on the left, content on the right
+.wide-float {
+  margin-bottom: 2.2rem;
+}
+@media (min-width: 1500px) {
+  .wide-float div.quarto-float > figure {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) minmax(0, 980px);
+    gap: 0 3rem;
+    align-items: start;
+    margin: 0;
+  }
+  // Tables have no text to keep in scale, so they can take more room
+  .wide-float div.quarto-float > figure.quarto-float-tbl {
+    grid-template-columns: minmax(250px, 1fr) minmax(0, 3fr);
+  }
+  .wide-float figure > figcaption {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0.2rem 0 0;
+  }
+  .wide-float figure > div {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+// Two tables side by side
+.table-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6rem 3rem;
+  align-items: start;
+  margin-bottom: 2.2rem;
+}
+.table-cell > div + div {
+  margin-top: 1.6rem;
+}
+@media (min-width: 1700px) {
+  .table-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+// ---- Charts ----
+.fig-card {
+  background: var(--paper);
+  border: 1.5px solid var(--hair);
+  border-radius: 12px;
+  padding: 0.4rem 1.2rem 1rem;
+}
+// Chart / Numbers tabs as a small switch
+.fig-tabs > .nav-tabs {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.2rem;
+  border: none;
+  background: var(--paper-2);
+  border-radius: 999px;
+  padding: 0.22rem;
+  margin: 0.4rem 0 0.2rem;
+  .nav-link {
+    border: none !important;
+    border-radius: 999px;
+    padding: 0.22rem 0.95rem;
+    font-family: $condensed;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    background: transparent;
+    transition: background 0.2s ease, color 0.2s ease;
+    &:hover {
+      color: var(--ink);
+    }
+    &.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+}
+.fig-tabs > .tab-content {
+  border: none !important;
+  padding: 0 !important;
+}
+.fig-dl-item {
+  margin-left: 0.4rem;
+}
+.fig-dl {
+  font-family: $condensed;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink-soft) !important;
+  text-decoration: none;
+  padding: 0 0.6rem;
+  &:hover {
+    color: var(--ink) !important;
+  }
+}
+.fig-svg {
+  overflow-x: auto;
+  margin-top: 0.4rem;
+}
+.fig-svg svg.fda-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 600px;
+  overflow: visible;
+}
+// Fading the marks when a model or condition is picked out
+svg.fda-fig .mark,
+svg.fda-fig [data-cond] {
+  transition: opacity 0.25s ease;
+}
+.has-focus svg.fda-fig .mark:not(.is-focus) {
+  opacity: 0.16;
+}
+svg.fda-fig.has-cond .mark[data-cond]:not(.is-cond) {
+  opacity: 0.12;
+}
+svg.fda-fig .legend-key {
+  cursor: default;
+}
+// The marks slide in, one model after another, the first time a chart is seen
+.js svg.fda-fig:not(.in-view) .mark {
+  opacity: 0;
+}
+.js svg.fda-fig.in-view .mark {
+  animation: mark-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+// Hover label
+.fig-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2000;
+  pointer-events: none;
+  min-width: 190px;
+  max-width: 300px;
+  background: var(--paper);
+  color: var(--text);
+  border: 2px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.5);
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  strong {
+    display: block;
+    font-family: $condensed;
+    font-style: italic;
+    font-size: 1.05rem;
+    border-bottom: 1.5px solid var(--rule);
+    padding-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
+  }
+  span {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .tip-main {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  &.show {
+    opacity: 1;
+  }
+}
+
+// ---- Captions ----
 figcaption,
-.figure-caption,
 .quarto-float-caption,
 .quarto-float-caption-top,
 caption,
 .table-caption {
-  font-size: 0.95rem;
-  color: $ink;
+  font-size: 0.93rem;
+  color: var(--ink-soft) !important;
   text-align: left !important;
   caption-side: top;
-  line-height: 1.35;
+  line-height: 1.45;
+  margin-bottom: 0.6rem;
 }
 .quarto-float-number,
 figcaption .quarto-float-number {
   font-family: $condensed;
   font-weight: 800;
   font-style: italic;
+  color: var(--ink);
 }
-table {
+.quarto-figure {
+  margin-bottom: 0;
+}
+div.quarto-float {
+  margin-bottom: 0.5rem;
+}
+
+// ---- Tables ----
+main table,
+main .table {
+  --bs-table-color: var(--text);
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: var(--row-hover);
+  --bs-table-border-color: var(--hair);
+  color: var(--text);
   font-size: 0.97rem;
-  background: transparent;
-  border-top: 2px solid $ink;
-  border-bottom: 2px solid $ink;
+  border-top: 3px solid var(--rule);
+  border-bottom: 3px solid var(--rule);
+  margin-bottom: 0.4rem;
 }
-thead th {
-  border-bottom: 1px solid $ink !important;
-  font-weight: 800;
+main thead th {
+  font-family: $condensed;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  color: var(--ink);
+  vertical-align: bottom;
+  border-bottom: 1.5px solid var(--rule) !important;
 }
-td,
-th {
-  padding: 0.25rem 0.55rem !important;
+main td,
+main th {
+  padding: 0.5rem 0.95rem !important;
+  background: transparent !important;
+  color: inherit;
 }
-tbody td:first-child {
+main tbody td {
+  border-bottom: 1px solid var(--hair);
   white-space: nowrap;
 }
-
-// Example questions
-blockquote {
-  border-left: 4px solid $ink;
-  font-size: 1rem;
-  color: $ink;
-  padding: 0.3rem 0 0.3rem 0.9rem;
-  margin: 0.6rem 0;
+main tbody tr {
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+main tbody tr:hover {
+  background: var(--row-hover);
+}
+main tbody tr:last-child td {
+  border-bottom: none;
+}
+// Paragraphs straight in a panel keep a readable line length
+main section.panel > p {
+  max-width: 80ch;
 }
 
-// ---- Contents and footer ----
+// Text-heavy tables can wrap
+.wrap-table tbody td {
+  white-space: normal;
+}
+.wrap-table tbody td:first-child {
+  white-space: nowrap;
+}
+// 95% intervals: smaller and lighter than the score they belong to
+.ci {
+  font-size: 0.84em;
+  color: var(--ink-soft);
+  margin-left: 0.2em;
+}
+// Repeated names in the first column fade out; a rule starts each group
+table.grouped td.rep {
+  color: transparent;
+}
+table.grouped tr.group-start td {
+  box-shadow: inset 0 2px 0 var(--rule);
+}
+// A highlighted model's rows
+.has-focus tr.model-row:not(.is-focus) {
+  opacity: 0.35;
+}
+tr.model-row.is-focus {
+  background: var(--focus-row);
+}
+
+// ---- Example questions ----
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.2rem;
+  margin: 1rem 0 0.5rem;
+}
+.quiz {
+  background: var(--paper-2);
+  border-radius: 12px;
+  border-top: 5px solid var(--rule);
+  padding: 0.9rem 1.1rem 1rem;
+  p {
+    margin-bottom: 0.6rem;
+  }
+  ul {
+    padding-left: 0 !important;
+    margin: 0;
+  }
+  ul > li::before {
+    display: none;
+  }
+}
+.quiz-type {
+  display: inline-block;
+  font-family: $condensed;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.quiz-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 0.97rem;
+  color: var(--text);
+  background: var(--paper);
+  border: 1.5px solid var(--hair);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  margin: 0 0 0.4rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  &:hover {
+    border-color: var(--rule);
+    transform: translateX(2px);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 1px;
+  }
+}
+.answered .quiz-opt {
+  cursor: default;
+  transform: none;
+}
+.answered .quiz-opt:not(.correct):not(.wrong) {
+  opacity: 0.55;
+}
+.quiz-opt.correct {
+  background: var(--band);
+  color: var(--band-ink);
+  border-color: var(--band-ink);
+  font-weight: 700;
+}
+.quiz-opt.wrong {
+  text-decoration: line-through;
+  border-style: dashed;
+}
+.quiz-note {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0.5rem 0 0 !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quiz-reset {
+  font: inherit;
+  background: none;
+  border: none;
+  color: var(--link);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+// ---- Limitations: one list in balanced columns ----
+// Items flow down the columns, so the panel ends evenly, like the
+// warnings on a label
+main section.panel .limits ul {
+  columns: 3 300px;
+  column-gap: 2.6rem;
+  column-rule: 1.5px solid var(--hair);
+  padding-left: 0 !important;
+  margin: 0;
+}
+main section.panel .limits ul > li {
+  break-inside: avoid;
+  margin: 0;
+  padding: 0.2rem 0 1.1rem;
+  &::before {
+    content: none;
+  }
+  strong {
+    display: block;
+    font-family: $condensed;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-bottom: 0.1rem;
+  }
+}
+
+// ---- References ----
+#refs {
+  font-size: 0.95rem;
+}
+@media (min-width: 1300px) {
+  #refs {
+    columns: 2;
+    column-gap: 3rem;
+    column-rule: 1.5px solid var(--hair);
+    > div {
+      break-inside: avoid;
+    }
+  }
+}
+.csl-entry {
+  margin-bottom: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+// ---- Sidebar: display controls and contents ----
+#quarto-sidebar-toc-left,
+#quarto-margin-sidebar,
+.sidebar {
+  background: transparent !important;
+  color: var(--text);
+}
+#quarto-sidebar-toc-left {
+  padding-top: 0.2rem;
+}
+.page-controls {
+  background: var(--paper);
+  border: 2px solid var(--rule);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem 0.9rem;
+  margin: 0 0 1.2rem;
+  box-shadow: var(--shadow);
+}
+.ctl-label {
+  display: block;
+  font-family: $condensed;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin: 0 0 0.35rem;
+}
+.theme-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem;
+  background: var(--paper-2);
+  border-radius: 999px;
+  padding: 0.2rem;
+  margin-bottom: 0.85rem;
+  button {
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: $condensed;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.25rem 0.4rem;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+    &[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+}
+.select-wrap {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+}
+#model-focus {
+  width: 100%;
+  appearance: none;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1.5px solid var(--hair);
+  border-radius: 8px;
+  padding: 0.35rem 2rem 0.35rem 0.6rem;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 3px solid var(--link);
+  }
+}
 #TOC,
 nav#TOC {
   font-size: 0.95rem;
@@ -325,32 +1094,188 @@ nav#TOC {
 #TOC ul.collapse {
   display: block !important;
 }
-#TOC .nav-link {
-  color: $ink;
-  padding: 0.15rem 0 0.15rem 0.6rem;
-}
-#TOC .nav-link.active {
-  font-weight: 700;
-  border-left: 3px solid $ink;
-}
 #toc-title {
   font-family: $condensed;
   font-weight: 900;
   font-style: italic;
-  font-size: 1.2rem;
-  border-bottom: 3px solid $ink;
+  font-size: 1.3rem;
+  color: var(--ink);
+  border-bottom: 3px solid var(--rule);
+  padding-bottom: 0.2rem;
 }
+#TOC > ul {
+  counter-reset: toc;
+  border-left: none !important;
+  padding-left: 0;
+}
+#TOC .nav-link {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  color: var(--text);
+  border-left: none !important;
+  border-radius: 6px;
+  padding: 0.28rem 0.5rem !important;
+  margin: 0.1rem 0;
+  transition: background 0.2s ease;
+  &::before {
+    counter-increment: toc;
+    content: counter(toc, decimal-leading-zero);
+    font-family: $condensed;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  &:hover {
+    background: var(--paper);
+  }
+  // Quarto marks links "active" itself; the page script's "is-current" is
+  // the one shown
+  &.active {
+    color: var(--text) !important;
+    font-weight: 400;
+  }
+  &.is-current {
+    background: var(--band);
+    color: var(--band-ink) !important;
+    font-weight: 700;
+    &::before {
+      color: var(--band-ink);
+    }
+  }
+}
+
+// Small screens: no sidebar, so the switch floats in the corner
+.theme-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1500;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.2rem;
+  box-shadow: var(--shadow);
+  display: none;
+}
+@media (max-width: 991.98px) {
+  .theme-fab {
+    display: grid;
+    place-items: center;
+  }
+  .page-controls {
+    display: none;
+  }
+}
+
+// Reading progress along the top edge
+.progress-rail {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 1600;
+  pointer-events: none;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--progress);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.to-top {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 1500;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  &.show {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+@media (max-width: 991.98px) {
+  .to-top {
+    bottom: 4.8rem;
+    right: 1.1rem;
+  }
+}
+
+// ---- Fade-ins ----
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+.js .reveal {
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal:not(.is-visible),
+  .js svg.fda-fig:not(.in-view) .mark {
+    opacity: 1;
+    transform: none;
+  }
+  .js svg.fda-fig.in-view .mark {
+    animation: none;
+  }
+}
+
+// ---- Footer and citation pop-ups ----
 .nav-footer {
-  border-top: 5px solid $ink;
+  background: var(--hero-bg);
+  color: var(--hero-soft);
+  border-top: 6px solid var(--band);
   font-size: 0.95rem;
-  background: $box;
+  a {
+    color: var(--hero-ink);
+  }
   .nav-footer-left strong {
     font-family: $condensed;
     font-weight: 900;
     font-style: italic;
+    color: var(--hero-ink);
   }
 }
+.tippy-box[data-theme~="quarto"],
+.tippy-box[data-theme~="light-border"] {
+  background: var(--paper);
+  color: var(--text);
+  border: 2px solid var(--rule);
+}
+.tippy-box .tippy-content {
+  color: var(--text);
+}
 
-#refs {
-  font-size: 0.95rem;
+// Narrow screens: wide tables scroll sideways inside the panel
+@media (max-width: 1100px) {
+  main table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
+td code:not(.sourceCode) {
+  white-space: nowrap;
+}
+
+// Narrow screens: less padding
+@media (max-width: 700px) {
+  main section.panel {
+    border-width: 3px;
+    border-radius: 10px;
+  }
 }
